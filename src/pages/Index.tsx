@@ -41,7 +41,8 @@ const LiveVisitorCounter = () => {
 
 const WhatsAppButton = () => (
   <a
-    href="https://wa.me/"NUNERO_DO_WHATSAPP_AQUI"?text=Oi TV Oculta! Tenho dúvidas sobre o acesso."
+
+href="https://wa.me/55DDDNUMERO?text=Oi%20TV%20Oculta!%20Tenho%20d%C3%BAvidas%20sobre%20o%20acesso."
     target="_blank" rel="noopener noreferrer"
     className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20BA5C] text-white px-4 py-3 rounded-full shadow-lg transition-all hover:scale-105"
   >
