@@ -1,4 +1,4 @@
-export const WHATSAPP_GROUP_URL: string = "https://chat.whatsapp.com/FSQ9hoJuCScE44TtiyoIVe";
+export const WHATSAPP_GROUP_URL: string = "https://whatsapp.com/channel/0029Vb9LWoCHQbSCEiLpfb2Y";
 export const PAGAMENTO_LIBERADO = false;
 
 export const EVENTO_DURACAO = {

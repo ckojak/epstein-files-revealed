@@ -7,7 +7,7 @@ afterEach(cleanup);
 
 describe("regras do evento", () => {
   it("mantém pagamentos indisponíveis", () => expect(PAGAMENTO_LIBERADO).toBe(false));
-  it("usa o link do grupo VIP informado pela organização", () => expect(WHATSAPP_GROUP_URL).toBe("https://chat.whatsapp.com/FSQ9hoJuCScE44TtiyoIVe"));
+  it("usa o link do canal do WhatsApp informado pela organização", () => expect(WHATSAPP_GROUP_URL).toBe("https://whatsapp.com/channel/0029Vb9LWoCHQbSCEiLpfb2Y"));
   it("define o Plano 1 em R$ 97,00", () => expect(PLANOS[0].valor).toBe(97));
   it("define o Plano 2 em R$ 180,00", () => expect(PLANOS[1].valor).toBe(180));
   it("define o Plano 3 em R$ 290,00", () => expect(PLANOS[2].valor).toBe(290));

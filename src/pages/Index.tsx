@@ -14,13 +14,13 @@ const blocos = [
 ];
 const publico = ["Trabalhadores", "Profissionais autônomos", "Pessoas desempregadas", "Pequenos empreendedores", "Quem deseja iniciar um negócio"];
 const perguntas = [
-  ["Quando será o evento?", "Data, horário e plataforma serão divulgados no grupo VIP."],
-  ["Como faço para pagar?", "O pagamento será liberado em breve; avisaremos primeiro no grupo."],
+  ["Quando será o evento?", "Data, horário e plataforma serão divulgados no canal do WhatsApp."],
+  ["Como faço para pagar?", "O pagamento será liberado em breve; avisaremos primeiro no canal."],
   ["Recebo certificado?", "O Plano 1 inclui certificado digital de participação no evento."],
   ["A mentoria é individual?", "Não, é coletiva."],
   ["Tem garantia de resultado?", "Não. O evento oferece conhecimento e orientação; os resultados dependem de cada pessoa."],
 ];
-const avisoGrupo = "Entre no grupo para não perder sua vaga. O pagamento será liberado em breve e avisaremos primeiro no grupo.";
+const avisoGrupo = "Entre no canal para não perder sua vaga. O pagamento será liberado em breve e avisaremos primeiro no canal.";
 
 const Index = () => (
   <div className="event-theme min-h-screen bg-background text-foreground">
@@ -45,7 +45,7 @@ const Index = () => (
             <p className="mt-5 text-xl font-medium text-primary sm:text-2xl">Do Funcionário ao Empresário</p>
             <p className="mb-8 mt-6 max-w-lg text-base leading-7 text-foreground/85">Você não precisa nascer empresário. Precisa desenvolver conhecimento, visão, disciplina e aprender a transformar oportunidades em negócios.</p>
             <GrupoVipButton />
-            <p className="mt-4 max-w-sm text-xs leading-6 text-muted-foreground">Entre no grupo para não perder sua vaga. Data, horário e plataforma serão divulgados lá.</p>
+            <p className="mt-4 max-w-sm text-xs leading-6 text-muted-foreground">Entre no canal para não perder sua vaga. Data, horário e plataforma serão divulgados lá.</p>
           </div>
           <div className="mt-10 flex items-center gap-3 text-xs text-muted-foreground md:mt-14"><ArrowDown className="h-4 w-4 text-primary" aria-hidden="true" />Conhecimento. Visão. Primeiro passo.</div>
         </div>
@@ -99,7 +99,7 @@ const Index = () => (
       </section>
 
       <section className="border-t border-border bg-secondary/40 px-5 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-2xl text-center"><Lightbulb className="mx-auto mb-5 h-7 w-7 text-primary" aria-hidden="true" /><h2 className="event-heading text-3xl leading-tight md:text-4xl">O seu próximo capítulo<br />começa com conhecimento.</h2><p className="mx-auto mb-7 mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{avisoGrupo}</p><GrupoVipButton /><p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground"><MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />Data, horário e plataforma no grupo VIP.</p></div>
+        <div className="mx-auto max-w-2xl text-center"><Lightbulb className="mx-auto mb-5 h-7 w-7 text-primary" aria-hidden="true" /><h2 className="event-heading text-3xl leading-tight md:text-4xl">O seu próximo capítulo<br />começa com conhecimento.</h2><p className="mx-auto mb-7 mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{avisoGrupo}</p><GrupoVipButton /><p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground"><MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />Data, horário e plataforma no canal do WhatsApp.</p></div>
       </section>
     </main>
     <footer className="border-t border-border px-5 py-7 text-center text-xs leading-6 text-muted-foreground">Realização: Network Gestões e Negócios · Palestrante: Celso Menezes</footer>
