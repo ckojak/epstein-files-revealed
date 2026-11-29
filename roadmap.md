@@ -12,9 +12,14 @@
 # Event sales, applications and administration
 - [x] Inspect existing checkout, event configuration and news routes.
 - [x] Create private event-submissions upload bucket (50 MB; images and MP4/WebM).
-- [ ] Update event identities, clickable partners, date/countdown, sponsor and promotion sections. Blocked: workspace credits exhausted.
-- [ ] Enable event plan checkout and R$ 5 news checkout with mandatory terms acceptance. Blocked: workspace credits exhausted.
-- [ ] Create secure acceptance/application/ad tables and storage access policies. Blocked: workspace credits exhausted.
-- [ ] Add payment-verified event access page, videos and configurable course links. Blocked: workspace credits exhausted.
-- [ ] Add advertisement/speaker forms, publication rules and protected administrator approval screens. Blocked: workspace credits exhausted.
-- [ ] Verify payments, access restrictions, forms, mobile/desktop rendering, tests and automatic build. Blocked: workspace credits exhausted.
+- [ ] Update event identities, clickable partners, date/countdown, sponsor and promotion sections.
+- [ ] Enable event plan checkout and R$ 5 news checkout with mandatory terms acceptance.
+- [x] Create secure acceptance/application/ad tables and storage access policies.
+- [ ] Add payment-verified event access page, videos and configurable course links.
+- [ ] Add advertisement/speaker forms, publication rules and protected administrator approval screens.
+- [ ] Verify payments, access restrictions, forms, mobile/desktop rendering, tests and automatic build.
+
+## Continuation checkpoint
+- Draft configuration, forms, terms page, event access page and event API exist but are not connected to public routes or deployed.
+- Existing create-preference and mercadopago-webhook files were restored to preserve current checkout until the new terms UI is connected.
+- Remaining: connect landing/routes, implement admin, update all news prices and terms checkboxes, deploy and test checkout/webhook/forms/access, complete missing settings. Blocked: workspace credits exhausted.

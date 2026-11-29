@@ -1,0 +1,10 @@
+import { z } from 'npm:zod@3';
+export const emailSchema = z.string().trim().email().max(255);
+export const httpsUrl = z.string().max(2048).url().refine(v => new URL(v).protocol === 'https:', 'Use um link HTTPS');
+export const optionalUrl = z.union([httpsUrl, z.literal('')]).default('');
+const text = (max: number) => z.string().trim().min(1).max(max);
+export const contactSchema = z.object({ email: emailSchema, whatsapp: z.string().trim().regex(/^\+?[\d ()-]{8,25}$/), instagram: z.string().trim().regex(/^@?[a-zA-Z0-9._]{1,30}$/), accepted: z.literal(true), terms_version: text(60) });
+export const adSchema = contactSchema.extend({ empresa: text(120), responsavel: text(120), plano: z.enum(['basico','premium']), destination_url: httpsUrl, asset_path: z.string().uuid(), media_seconds: z.number().min(0).max(30).optional() });
+export const speakerSchema = contactSchema.extend({ nome: text(120), tema: text(200), bio: text(300), asset_path: z.string().uuid() });
+export const checkoutSchema = z.object({ email: emailSchema, product: z.enum(['news','acesso','empreendedor','vip','ad_basico','ad_premium']).default('news'), accepted: z.literal(true), terms_version: text(60), ad_id: z.string().uuid().optional(), ad_token: z.string().uuid().optional() });
+export const uploadSchema = z.object({ kind: z.enum(['photo','video']), mime: z.enum(['image/jpeg','image/png','image/webp','video/mp4','video/webm']), size: z.number().int().positive().max(50*1024*1024) });

@@ -14,6 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
+      ad_requests: {
+        Row: {
+          accepted_at: string
+          asset_path: string
+          created_at: string
+          destination_url: string
+          email: string
+          empresa: string
+          ends_at: string | null
+          id: string
+          instagram: string
+          ip: unknown
+          management_token_hash: string
+          media_seconds: number | null
+          payment_status: string
+          plano: string
+          responsavel: string
+          starts_at: string | null
+          status: string
+          terms_version: string
+          user_agent: string | null
+          whatsapp: string
+        }
+        Insert: {
+          accepted_at?: string
+          asset_path: string
+          created_at?: string
+          destination_url: string
+          email: string
+          empresa: string
+          ends_at?: string | null
+          id?: string
+          instagram: string
+          ip?: unknown
+          management_token_hash: string
+          media_seconds?: number | null
+          payment_status?: string
+          plano: string
+          responsavel: string
+          starts_at?: string | null
+          status?: string
+          terms_version: string
+          user_agent?: string | null
+          whatsapp: string
+        }
+        Update: {
+          accepted_at?: string
+          asset_path?: string
+          created_at?: string
+          destination_url?: string
+          email?: string
+          empresa?: string
+          ends_at?: string | null
+          id?: string
+          instagram?: string
+          ip?: unknown
+          management_token_hash?: string
+          media_seconds?: number | null
+          payment_status?: string
+          plano?: string
+          responsavel?: string
+          starts_at?: string | null
+          status?: string
+          terms_version?: string
+          user_agent?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       configuracoes_pagamento: {
         Row: {
           id: number
@@ -52,37 +121,228 @@ export type Database = {
       }
       payments: {
         Row: {
+          access_token_hash: string | null
+          ad_id: string | null
           amount: number
           created_at: string
           email: string
+          email_access_token_hash: string | null
           email_sent: boolean
           id: string
           mercadopago_payment_id: string | null
           mercadopago_preference_id: string | null
+          origin: string | null
+          product: string
           status: string
           updated_at: string
         }
         Insert: {
+          access_token_hash?: string | null
+          ad_id?: string | null
           amount?: number
           created_at?: string
           email: string
+          email_access_token_hash?: string | null
           email_sent?: boolean
           id?: string
           mercadopago_payment_id?: string | null
           mercadopago_preference_id?: string | null
+          origin?: string | null
+          product?: string
           status?: string
           updated_at?: string
         }
         Update: {
+          access_token_hash?: string | null
+          ad_id?: string | null
           amount?: number
           created_at?: string
           email?: string
+          email_access_token_hash?: string | null
           email_sent?: boolean
           id?: string
           mercadopago_payment_id?: string | null
           mercadopago_preference_id?: string | null
+          origin?: string | null
+          product?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      speaker_applications: {
+        Row: {
+          accepted_at: string
+          asset_path: string
+          bio: string
+          created_at: string
+          duracao: string
+          email: string
+          id: string
+          instagram: string
+          ip: unknown
+          nome: string
+          status: string
+          tema: string
+          terms_version: string
+          user_agent: string | null
+          whatsapp: string
+        }
+        Insert: {
+          accepted_at?: string
+          asset_path: string
+          bio: string
+          created_at?: string
+          duracao?: string
+          email: string
+          id?: string
+          instagram: string
+          ip?: unknown
+          nome: string
+          status?: string
+          tema: string
+          terms_version: string
+          user_agent?: string | null
+          whatsapp: string
+        }
+        Update: {
+          accepted_at?: string
+          asset_path?: string
+          bio?: string
+          created_at?: string
+          duracao?: string
+          email?: string
+          id?: string
+          instagram?: string
+          ip?: unknown
+          nome?: string
+          status?: string
+          tema?: string
+          terms_version?: string
+          user_agent?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      sponsors: {
+        Row: {
+          created_at: string
+          id: string
+          instagram: string
+          logo: string
+          nome: string
+          official: boolean
+          status: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          instagram: string
+          logo?: string
+          nome: string
+          official?: boolean
+          status?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          instagram?: string
+          logo?: string
+          nome?: string
+          official?: boolean
+          status?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      submission_uploads: {
+        Row: {
+          asset_path: string
+          consumed: boolean
+          created_at: string
+          id: string
+          kind: string
+          mime: string
+          size: number
+        }
+        Insert: {
+          asset_path: string
+          consumed?: boolean
+          created_at?: string
+          id?: string
+          kind: string
+          mime: string
+          size: number
+        }
+        Update: {
+          asset_path?: string
+          consumed?: boolean
+          created_at?: string
+          id?: string
+          kind?: string
+          mime?: string
+          size?: number
+        }
+        Relationships: []
+      }
+      terms_acceptances: {
+        Row: {
+          accepted_at: string
+          email: string
+          id: string
+          ip: unknown
+          payment_id: string | null
+          plano: string
+          terms_version: string
+          user_agent: string | null
+        }
+        Insert: {
+          accepted_at?: string
+          email: string
+          id?: string
+          ip?: unknown
+          payment_id?: string | null
+          plano: string
+          terms_version: string
+          user_agent?: string | null
+        }
+        Update: {
+          accepted_at?: string
+          email?: string
+          id?: string
+          ip?: unknown
+          payment_id?: string | null
+          plano?: string
+          terms_version?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "terms_acceptances_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -91,10 +351,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_event_admin: { Args: never; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -221,6 +481,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

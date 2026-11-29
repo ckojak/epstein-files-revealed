@@ -1,5 +1,9 @@
 # Architecture rules
-- Keep the event landing isolated from the news and payment flows; the legacy home is preserved verbatim at /noticias to avoid checkout regressions.
+- Preserve legacy news and thank-you content; extend checkout additively with explicit products so event purchases use their own access route.
 - Scope the event palette to `.event-theme` using existing semantic tokens so other pages retain their visual identity.
-- Keep event availability and informational plan data in `src/config/evento.ts`; WhatsApp is the only event conversion action and payment availability must not enable checkout automatically.
+- Use shared site-config for authoritative prices, event date and configurable URLs; event UI reads plan benefits from evento.ts and checkout never trusts client prices.
 - Keep event speaker and partner identities in `src/config/palestrantes.ts`; render optional names and Instagram links only when supplied to avoid fabricated identities.
+
+- Use server-validated guest submissions and private signed uploads; expose only approved public projections, never contact or acceptance data.
+- Gate event access with hashed, unguessable purchase tokens and provider-verified payment amounts; URL status flags never grant access.
+- Require verified email plus protected admin role server-side and in RLS; publish ads only with verified payment, manual approval and an active display period.
