@@ -18,6 +18,7 @@ import Influencers from "./pages/Influencers";
 import Speakers from "./pages/Speakers";
 import Eventos from "./pages/Eventos";
 import Cursos from "./pages/Cursos";
+import Empresas from "./pages/Empresas";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/speakers" element={<Speakers />} />
           <Route path="/eventos" element={<Eventos />} />
           <Route path="/cursos" element={<Cursos />} />
+          <Route path="/empresas" element={<Empresas />} />
           <Route path="/obrigado" element={<ThankYou />} />
           <Route path="/epstein" element={<Epstein />} />
           <Route path="/banco-master" element={<BancoMaster />} />
