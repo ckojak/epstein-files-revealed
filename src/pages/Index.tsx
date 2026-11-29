@@ -55,7 +55,7 @@ const Index = () => {
         </div>
         <span className="flex items-center gap-2 text-xs text-muted-foreground"><Monitor className="h-4 w-4" aria-hidden="true" />Evento online</span>
       </div>
-      <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-3 text-xs"><Button variant="ghost" size="sm" asChild><a href="#planos">Planos</a></Button><Button variant="ghost" size="sm" asChild><a href="#divulgue">Divulgue sua empresa conosco</a></Button><Button variant="ghost" size="sm" asChild><a href="#seja-palestrante">Seja palestrante</a></Button></nav>
+      <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-3 text-xs"><Button variant="ghost" size="sm" asChild><a href="#planos">Planos</a></Button><Button variant="ghost" size="sm" asChild><a href="#divulgue">Divulgue sua empresa conosco</a></Button><Button variant="ghost" size="sm" asChild><a href="#seja-palestrante">Palestrante</a></Button></nav>
     </header>
 
     <main>
@@ -88,7 +88,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="px-5 py-12 md:px-8 md:py-16">
+      <section id="palestrantes" className="scroll-mt-6 px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-xs font-semibold uppercase text-primary">Quem vai estar com você</p>
           <div className="flex flex-col justify-between gap-5 border-b border-border pb-8 md:flex-row md:items-end"><h2 className="event-heading text-3xl md:text-4xl">Palestrantes e convidados especiais</h2><span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground"><Clock3 className="h-4 w-4 text-primary" aria-hidden="true" />Duração total estimada: 2h15</span></div>
@@ -146,7 +146,7 @@ const Index = () => {
         <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:gap-8"><ShieldCheck className="h-8 w-8 shrink-0 text-primary" aria-hidden="true" /><div><h2 className="mb-3 text-lg font-semibold">Compromisso responsável</h2><p className="max-w-4xl text-sm leading-7 text-muted-foreground">Não prometemos riqueza rápida, ganhos garantidos nem resultados. Não incentivamos ninguém a largar o emprego por impulso ou assumir dívidas sem análise. A proposta é construir alternativas com conhecimento, validação e planejamento.</p></div></div>
       </section>
 
-      <section className="px-5 py-12 md:px-8 md:py-16">
+      <section id="faq" className="scroll-mt-6 px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.4fr] md:gap-16"><div><p className="mb-3 text-xs font-semibold uppercase text-primary">Perguntas frequentes</p><h2 className="event-heading text-3xl md:text-4xl">Antes do primeiro passo.</h2></div><Accordion type="single" collapsible>{perguntas.map(([pergunta, resposta], i) => <AccordionItem key={pergunta} value={`faq-${i}`}><AccordionTrigger className="gap-4 py-5 text-left text-sm hover:no-underline hover:text-primary">{pergunta}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{resposta}</AccordionContent></AccordionItem>)}</Accordion></div>
       </section>
 
