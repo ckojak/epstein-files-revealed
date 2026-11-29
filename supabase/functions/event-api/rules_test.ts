@@ -1,0 +1,11 @@
+import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { checkoutSchema,adSchema,speakerSchema } from '../_shared/validation.ts';
+import { priceFor,verifiedAmount,successPath } from '../_shared/event-rules.ts';
+import { TERMS_VERSION } from '../_shared/site-config.ts';
+Deno.test('checkout exige aceite de termos',()=>{assertEquals(checkoutSchema.safeParse({email:'teste@example.com',accepted:false,product:'news',terms_version:TERMS_VERSION}).success,false);});
+Deno.test('preço de notícias é 5 no servidor',()=>assertEquals(priceFor('news'),5));
+Deno.test('planos de evento 97 180 290',()=>assertEquals(['acesso','empreendedor','vip'].map(p=>priceFor(p as 'acesso'|'empreendedor'|'vip')),[97,180,290]));
+Deno.test('webhook rejeita moeda e valor incorretos',()=>{assertEquals(verifiedAmount(5,{status:'approved',transaction_amount:4.99,currency_id:'BRL'}),false);assertEquals(verifiedAmount(5,{status:'approved',transaction_amount:5,currency_id:'USD'}),false);});
+Deno.test('rotas de retorno distintas',()=>{assertEquals(successPath('news'),'/obrigado');assertEquals(successPath('vip'),'/acesso-confirmado');});
+Deno.test('vídeo não aceita 31 segundos no pedido',()=>assertEquals(adSchema.safeParse({email:'teste@example.com',whatsapp:'+5541999999999',instagram:'teste',accepted:true,terms_version:TERMS_VERSION,empresa:'Teste',responsavel:'Teste',plano:'premium',destination_url:'https://example.com',asset_path:crypto.randomUUID(),media_seconds:31}).success,false));
+Deno.test('mini bio não aceita mais de 300 caracteres',()=>assertEquals(speakerSchema.safeParse({email:'teste@example.com',whatsapp:'+5541999999999',instagram:'teste',accepted:true,terms_version:TERMS_VERSION,nome:'Teste',tema:'Tema',bio:'x'.repeat(301),asset_path:crypto.randomUUID()}).success,false));

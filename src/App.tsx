@@ -10,6 +10,10 @@ import ThankYou from "./pages/ThankYou";
 import Epstein from "./pages/Epstein";
 import BancoMaster from "./pages/BancoMaster";
 import NotFound from "./pages/NotFound";
+import Termos from "./pages/Termos";
+import AcessoConfirmado from "./pages/AcessoConfirmado";
+import AnuncioEnviado from "./pages/AnuncioEnviado";
+import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -26,7 +30,10 @@ const App = () => (
           <Route path="/epstein" element={<Epstein />} />
           <Route path="/banco-master" element={<BancoMaster />} />
           <Route path="/dossie-secreto-brasil-liberado" element={<SecretDashboard />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/termos" element={<Termos />} />
+          <Route path="/acesso-confirmado" element={<AcessoConfirmado />} />
+          <Route path="/anuncio-enviado" element={<AnuncioEnviado />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

@@ -15,6 +15,13 @@
       "when": 1795970075544,
       "tag": "0001_event_email_access_token",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795970721091,
+      "tag": "0002_harden_event_api_privileges",
+      "breakpoints": true
     }
   ]
 }

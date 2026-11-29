@@ -15,7 +15,7 @@ export function EventCheckout({product,label,adId,adToken}:{product:Product;labe
     if(!z.string().email().max(255).safeParse(email.trim()).success){setError('Informe um e-mail válido.');return;}
     setBusy(true);setError('');
     try {
-      const data=await eventApi<{init_point:string;purchase:string;token:string}>('checkout',{product,email:email.trim(),accepted,terms_version:TERMS_VERSION,ad_id:adId,ad_token:adToken});
+      const data=await eventApi<{init_point:string;purchase:string;token:string}>('checkout',{product,email:email.trim(),accepted,terms_version:TERMS_VERSION,ad_id:adId,ad_token:adToken,origin:window.location.origin});
       sessionStorage.setItem('event_purchase',JSON.stringify({purchase:data.purchase,token:data.token}));
       window.location.assign(data.init_point);
     } catch(err){setError(err instanceof Error?err.message:'Tente novamente.');setBusy(false);}

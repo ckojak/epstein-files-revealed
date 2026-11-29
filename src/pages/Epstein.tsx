@@ -1,3 +1,5 @@
+import { useNewsCheckout } from "@/hooks/useNewsCheckout";
+import { TermsCheckbox } from "@/components/evento/TermsCheckbox";
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -43,51 +45,7 @@ const LOCKED = [
 ];
 
 export default function Epstein() {
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
-  const isDev = import.meta.env.DEV;
-
-  const handleCheckout = async () => {
-    if (!email || !email.includes("@")) {
-      toast.error("Digite um e-mail válido para receber o acesso.");
-      return;
-    }
-    if (isDev) {
-      sessionStorage.setItem("epstein_paid_email", email);
-      navigate(`/obrigado?external_reference=${encodeURIComponent(email)}&collection_status=approved`);
-      return;
-    }
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("create-preference", { body: { email } });
-      if (error) throw error;
-      if (data?.init_point) window.location.href = data.init_point;
-      else throw new Error("Não foi possível gerar o link de pagamento.");
-    } catch (err) {
-      console.error("Checkout error:", err);
-      toast.error("Erro ao processar. Tente novamente.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!email || !email.includes("@")) return;
-    const channel = supabase
-      .channel(`payments-eps-${email}`)
-      .on("postgres_changes", {
-        event: "*", schema: "public", table: "payments", filter: `email=eq.${email}`,
-      }, (payload) => {
-        const status = (payload.new as { status?: string } | null)?.status;
-        if (status === "approved") {
-          sessionStorage.setItem("epstein_paid_email", email);
-          navigate(`/obrigado?external_reference=${encodeURIComponent(email)}&collection_status=approved`);
-        }
-      })
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [email, navigate]);
+  const { email, setEmail, loading, accepted, setAccepted, handleCheckout } = useNewsCheckout();
 
   return (
     <div className="min-h-screen bg-background">
@@ -157,7 +115,7 @@ export default function Epstein() {
             <div className="flex-1 h-px bg-border" />
           </div>
           <p className="text-xs text-muted-foreground mb-6">
-            Desbloqueio único de R$ 2,49 libera todo o dossiê e a Top 40 de notícias mundiais.
+            Desbloqueio único de R$ 5,00 libera todo o dossiê e a Top 40 de notícias mundiais.
           </p>
 
           <div className="grid md:grid-cols-2 gap-3 mb-8">
@@ -180,7 +138,7 @@ export default function Epstein() {
               Desbloquear dossiê Epstein Brasil
             </h3>
             <p className="text-sm text-muted-foreground text-center mb-6">
-              Pagamento único de <span className="text-terminal font-bold">R$ 2,49</span> · Acesso liberado no ato via PIX
+              Pagamento único de <span className="text-terminal font-bold">R$ 5,00</span> · Acesso liberado no ato via PIX
             </p>
             <div className="max-w-md mx-auto space-y-3">
               <Input
@@ -190,14 +148,15 @@ export default function Epstein() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="bg-background border-border text-foreground text-center h-12"
               />
+              <TermsCheckbox accepted={accepted} onChange={setAccepted} />
               <Button
                 size="lg"
                 onClick={handleCheckout}
-                disabled={loading}
+                disabled={loading || !accepted}
                 className="w-full bg-terminal hover:bg-terminal/90 text-terminal-foreground font-bold text-base py-6 shadow-glow-green"
               >
                 {loading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <LockOpen className="w-5 h-5 mr-2" />}
-                {loading ? "REDIRECIONANDO..." : "DESBLOQUEAR AGORA — R$ 2,49"}
+                {loading ? "REDIRECIONANDO..." : "DESBLOQUEAR AGORA — R$ 5,00"}
               </Button>
             </div>
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">

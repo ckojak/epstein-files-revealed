@@ -1,6 +1,6 @@
 import { z } from 'npm:zod@3';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
-import { db, json, hash, metadata, createPreference, syncPayment } from '../_shared/payments.ts';
+import { db, json, hash, metadata, createPreference, syncPayment, confirmPurchase, deliverPaymentEmail } from '../_shared/payments.ts';
 import { TERMS_VERSION, ADMIN_EMAIL } from '../_shared/site-config.ts';
 import { canPublishAd } from '../_shared/event-rules.ts';
 import { adSchema, speakerSchema, uploadSchema, optionalUrl, httpsUrl } from '../_shared/validation.ts';
@@ -41,20 +41,19 @@ Deno.serve(async req => {
       const [{data:speakers},{data:ads},{data:sponsors}] = await Promise.all([
         client.from('speaker_applications').select('id,nome,tema,bio,instagram,asset_path,duracao').eq('status','aprovado'),
         client.from('ad_requests').select('id,empresa,plano,asset_path,destination_url,status,payment_status,starts_at,ends_at').eq('status','aprovado').eq('payment_status','approved'),
-        client.from('sponsors').select('id,nome,instagram,url,logo,official,status').eq('status','aprovado'),
+        client.from('sponsors').select('id,nome,instagram,url,logo,official,status'),
       ]);
       return json({speakers:await Promise.all((speakers??[]).map(async s=>({...s,photo:await asset(s.asset_path),asset_path:undefined}))),ads:await Promise.all((ads??[]).filter(a=>canPublishAd(a)).map(async a=>({id:a.id,empresa:a.empresa,plano:a.plano,url:a.destination_url,media:await asset(a.asset_path)}))),sponsors:sponsors??[]});
     }
     if (action === 'verify') {
       const input=z.object({purchase:z.string().uuid(),token:z.string().uuid(),payment_id:z.string().regex(/^\d{1,30}$/).optional()}).parse(raw);
-      let {data:record}=await client.from('payments').select('id,status,product,amount,access_token_hash,email_access_token_hash,mercadopago_payment_id').eq('id',input.purchase).maybeSingle();
+      let {data:record}=await client.from('payments').select('*').eq('id',input.purchase).maybeSingle();
       if (!record || ![record.access_token_hash,record.email_access_token_hash].includes(await hash(input.token))) return json({error:'Acesso não autorizado'},403);
-      const paymentId = input.payment_id ?? record.mercadopago_payment_id;
-      if (paymentId) {
-        const synced = await syncPayment(paymentId);
-        if (synced.record?.id !== record.id) return json({error:'Pagamento não corresponde a esta compra'},403);
-        record = {...record,status:synced.record.status};
-      }
+      // Return reconciliation works even when Pix supplies no payment_id or the webhook was missed.
+      const reconciled=await confirmPurchase(record.id);
+      if(reconciled.error || !reconciled.data) throw new Error('Não foi possível verificar a compra.');
+      record=reconciled.data;
+      try { await deliverPaymentEmail(record); } catch { console.error("Payment approved; email delivery pending."); }
       return json({status:record.status,product:record.product,amount:record.amount,approved:record.status==='approved'});
     }
     if (action === 'upload') {

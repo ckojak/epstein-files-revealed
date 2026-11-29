@@ -13,19 +13,19 @@ export type Parceiro = {
 
 export const PALESTRANTES: Palestrante[] = [
   {
-    nome: "Celso Menezes",
-    tema: "Do Funcionário ao Empresário",
-    descricao: "Empresário, mentor empresarial e palestrante",
+    nome: "Profissional do mercado digital",
+    tema: "TikTok Shop, Mercado Livre, Shopee e Dropship",
+    descricao: "Especialista em marketplaces: afiliação, criar loja e primeira venda em cada plataforma",
     duracao: "60 min",
   },
   {
     tema: "Oportunidades digitais",
-    descricao: "TikTok, TikTok Shop, aplicativos e assuntos relacionados",
+    descricao: "Do Funcionário ao Empresário: ideias, oportunidades e primeiros passos",
     duracao: "45 min",
   },
 ];
 
 export const PARCEIROS: Parceiro[] = [
-  { nome: "Central Notícias PR" },
-  { nome: "TV Oculta" },
+  { nome: "Central Notícias PR", instagram: "centralnoticiaspr" },
+  { nome: "TV Oculta", instagram: "tvoculta" },
 ];

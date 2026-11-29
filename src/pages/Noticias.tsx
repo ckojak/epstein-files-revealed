@@ -1,3 +1,5 @@
+import { useNewsCheckout } from "@/hooks/useNewsCheckout";
+import { TermsCheckbox } from "@/components/evento/TermsCheckbox";
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -102,7 +104,7 @@ const LockedNewsCard = ({ item, onUnlock }: { item: TopNewsItem; onUnlock: () =>
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-terminal bg-background/90 border border-terminal/40 px-2 py-1 rounded">
           <Lock className="w-3 h-3" />
-          R$ 2,49 para ler
+          R$ 5,00 para ler
         </div>
       </div>
     </div>
@@ -130,62 +132,12 @@ const TestimonialCard = ({ text, name }: { text: string; name: string }) => (
 // --- Page ------------------------------------------------------------------
 
 const Index = () => {
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [showPixQR, setShowPixQR] = useState(false);
-  const navigate = useNavigate();
-  const isDev = import.meta.env.DEV;
+  const { email, setEmail, loading, accepted, setAccepted, handleCheckout } = useNewsCheckout();
   const { data: news, isLoading: newsLoading } = useTopNews();
-
   const items = news?.items ?? [];
   const openPreview = items.slice(0, 3);
-  const topGrid = items.slice(3, 43); // até 40 no grid
-
-  const scrollToCheckout = () => {
-    document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleCheckout = async () => {
-    if (!email || !email.includes("@")) {
-      toast.error("Digite um e-mail válido para receber o acesso.");
-      return;
-    }
-    if (isDev) { setShowPixQR(true); return; }
-    setLoading(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("create-preference", { body: { email } });
-      if (error) throw error;
-      if (data?.init_point) window.location.href = data.init_point;
-      else throw new Error("Não foi possível gerar o link de pagamento.");
-    } catch (err) {
-      console.error("Checkout error:", err);
-      toast.error("Erro ao processar. Tente novamente.");
-    } finally { setLoading(false); }
-  };
-
-  useEffect(() => {
-    if (!email || !email.includes("@")) return;
-    const channel = supabase.channel(`payments-${email}`).on(
-      "postgres_changes",
-      { event: "*", schema: "public", table: "payments", filter: `email=eq.${email}` },
-      (payload) => {
-        const status = (payload.new as { status?: string } | null)?.status;
-        if (status === "approved") {
-          sessionStorage.setItem("epstein_paid_email", email);
-          toast.success("Pagamento aprovado! Redirecionando...");
-          navigate(`/obrigado?external_reference=${encodeURIComponent(email)}&collection_status=approved`);
-        }
-      },
-    ).subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [email, navigate]);
-
-  const simulateApproval = () => {
-    const fakeEmail = email && email.includes("@") ? email : "teste@dev.local";
-    sessionStorage.setItem("epstein_paid_email", fakeEmail);
-    toast.success("[DEV] Pagamento simulado aprovado.");
-    navigate(`/obrigado?external_reference=${encodeURIComponent(fakeEmail)}&collection_status=approved`);
-  };
+  const topGrid = items.slice(3, 43);
+  const scrollToCheckout = () => document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
 
   const updatedLabel = news?.updatedAt
     ? `Atualizado ${formatDateBR(news.updatedAt)}`
@@ -321,7 +273,7 @@ const Index = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terminal/10 border border-terminal/30 mb-4">
             <LockOpen className="w-3.5 h-3.5 text-terminal" />
             <span className="text-[10px] md:text-xs font-mono text-terminal uppercase tracking-widest font-bold">
-              Acesso vitalício · R$ 2,49
+              Acesso vitalício · R$ 5,00
             </span>
           </div>
           <h2 className="text-2xl md:text-4xl font-black text-foreground mb-3 tracking-tight">
@@ -339,22 +291,15 @@ const Index = () => {
               onChange={(e) => setEmail(e.target.value)}
               className="bg-card border-border text-foreground placeholder:text-muted-foreground text-center h-12"
             />
+            <TermsCheckbox accepted={accepted} onChange={setAccepted} />
             <Button
-              size="lg" onClick={handleCheckout} disabled={loading}
+              size="lg" onClick={handleCheckout} disabled={loading || !accepted}
               className="w-full bg-terminal hover:bg-terminal/90 text-terminal-foreground font-bold text-base md:text-lg py-6 shadow-glow-green animate-glow-green transition-all hover:scale-[1.02]"
             >
               {loading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <LockOpen className="w-5 h-5 mr-2" />}
-              {loading ? "REDIRECIONANDO..." : "DESBLOQUEAR TOP 40 — R$ 2,49"}
+              {loading ? "REDIRECIONANDO..." : "DESBLOQUEAR TOP 40 — R$ 5,00"}
             </Button>
           </div>
-          {isDev && (
-            <button
-              type="button" onClick={simulateApproval}
-              className="mt-3 text-[10px] font-mono text-muted-foreground/60 hover:text-terminal underline underline-offset-2 transition-colors"
-            >
-              [DEV] Simular Aprovação de PIX
-            </button>
-          )}
           <div className="flex flex-col items-center gap-1 mt-4">
             <p className="text-xs text-muted-foreground">
               <span className="text-terminal">✓</span> Liberação automática após o PIX
@@ -402,7 +347,7 @@ const Index = () => {
               className="bg-alert hover:bg-alert/90 text-white font-bold px-8 py-6"
             >
               <LockOpen className="w-5 h-5 mr-2" />
-              DESBLOQUEAR TUDO — R$ 2,49
+              DESBLOQUEAR TUDO — R$ 5,00
             </Button>
           </div>
         </div>
@@ -420,7 +365,7 @@ const Index = () => {
               name="Rafael M."
             />
             <TestimonialCard
-              text="Melhor R$ 2,49 que gastei. Notícias de fora que a TV brasileira nunca cobre."
+              text="Melhor R$ 5,00 que gastei. Notícias de fora que a TV brasileira nunca cobre."
               name="Camila S."
             />
             <TestimonialCard
@@ -487,7 +432,7 @@ const Index = () => {
             className="bg-terminal hover:bg-terminal/90 text-terminal-foreground font-bold text-base md:text-lg px-8 py-7 shadow-glow-green animate-glow-green w-full md:w-auto"
           >
             <LockOpen className="w-5 h-5 mr-2" />
-            LIBERAR ACESSO — R$ 2,49
+            LIBERAR ACESSO — R$ 5,00
           </Button>
         </div>
       </section>
@@ -514,40 +459,7 @@ const Index = () => {
 
       <WhatsAppButton />
 
-      {/* DEV: Simulated PIX QR modal */}
-      <Dialog open={showPixQR} onOpenChange={setShowPixQR}>
-        <DialogContent className="bg-card border-terminal/40">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-terminal font-mono">
-              <QrCode className="w-5 h-5" />
-              PIX — Modo Simulação
-            </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
-              Ambiente de desenvolvimento. Nenhuma cobrança real será efetuada.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col items-center gap-4 py-4">
-            <div className="w-56 h-56 bg-foreground/95 rounded-md flex items-center justify-center p-3">
-              <div className="w-full h-full grid grid-cols-12 grid-rows-12 gap-[2px]" aria-label="QR Code simulado">
-                {Array.from({ length: 144 }).map((_, i) => (
-                  <div key={i} className={(i * 37) % 7 < 3 ? "bg-background" : "bg-foreground"} />
-                ))}
-              </div>
-            </div>
-            <div className="text-center space-y-1">
-              <p className="text-sm font-mono text-foreground">R$ 2,49</p>
-              <p className="text-xs text-muted-foreground">{email}</p>
-            </div>
-            <Button
-              onClick={() => { setShowPixQR(false); simulateApproval(); }}
-              className="w-full bg-terminal hover:bg-terminal/90 text-terminal-foreground font-bold"
-            >
-              <CheckCheck className="w-4 h-4 mr-2" />
-              Simular Pagamento Aprovado
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+
     </div>
   );
 };
