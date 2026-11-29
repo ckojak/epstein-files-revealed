@@ -33,6 +33,7 @@ function InstagramLink({ instagram }: { instagram?: string }) {
       <span className="min-w-0 break-all">@{handle}</span>
     </a>
   );
+lovable-sync
 }
 
 const Index = () => (
@@ -42,6 +43,75 @@ const Index = () => (
         <div className="flex items-center gap-3">
           <BriefcaseBusiness className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
           <span className="text-xs font-semibold leading-relaxed sm:text-sm">Network Gestões<br className="sm:hidden" /> e Negócios</span>
+
+};
+
+const WhatsAppButton = () => (
+  <a
+
+href="https://wa.me/55DDDNUMERO?text=Oi%20TV%20Oculta!%20Tenho%20d%C3%BAvidas%20sobre%20o%20acesso."
+    target="_blank" rel="noopener noreferrer"
+    className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20BA5C] text-white px-4 py-3 rounded-full shadow-lg transition-all hover:scale-105"
+  >
+    <MessageCircle className="w-5 h-5" />
+    <span className="hidden sm:inline text-sm font-medium">Dúvidas?</span>
+  </a>
+);
+
+// --- Free hero card (open, clickable) --------------------------------------
+
+const OpenNewsCard = ({ item }: { item: TopNewsItem }) => (
+  <a
+    href={item.url}
+    target="_blank" rel="noopener noreferrer"
+    className="group block h-full"
+  >
+    <Card className="border-border bg-card p-4 md:p-5 h-full flex flex-col gap-3 hover:border-terminal/50 transition-all">
+      <div className="flex items-center justify-between text-[10px] font-mono">
+        <span className="px-2 py-0.5 rounded bg-terminal/15 text-terminal font-bold uppercase tracking-wider">
+          {item.source}
+        </span>
+        <span className="text-muted-foreground">{formatDateBR(item.publishedAt)}</span>
+      </div>
+      <h3 className="font-bold text-foreground text-sm md:text-base leading-snug group-hover:text-terminal transition-colors">
+        {item.title}
+      </h3>
+      <p className="text-xs text-muted-foreground line-clamp-3 flex-1">{item.description}</p>
+      <div className="flex items-center justify-between pt-2 border-t border-border">
+        <span className="flex items-center gap-1 text-[10px] font-mono text-muted-foreground">
+          <Eye className="w-3 h-3" /> {formatViews(item.views)}
+        </span>
+        <span className="flex items-center gap-1 text-[10px] font-mono text-terminal group-hover:translate-x-0.5 transition-transform">
+          matéria original <ExternalLink className="w-3 h-3" />
+        </span>
+      </div>
+    </Card>
+  </a>
+);
+
+// --- Locked teaser card (Top 40) ------------------------------
+
+const LockedNewsCard = ({ item, onUnlock }: { item: TopNewsItem; onUnlock: () => void }) => (
+  <Card
+    onClick={onUnlock}
+    className="border-border bg-card p-4 flex flex-col gap-2.5 cursor-pointer hover:border-alert/40 transition-all group"
+  >
+    <div className="flex items-center justify-between text-[10px] font-mono">
+      <span className="px-2 py-0.5 rounded bg-alert/10 text-alert font-bold uppercase tracking-wider truncate max-w-[60%]">
+        {item.source}
+      </span>
+      <span className="text-muted-foreground">{formatDateBR(item.publishedAt)}</span>
+    </div>
+    <h3 className="font-bold text-foreground text-sm leading-snug">{item.title}</h3>
+    <div className="relative">
+      <p className="text-xs text-muted-foreground leading-relaxed blur-sm select-none pointer-events-none line-clamp-3">
+        {item.description}
+      </p>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-terminal bg-background/90 border border-terminal/40 px-2 py-1 rounded">
+          <Lock className="w-3 h-3" />
+          R$ 2,49 para ler
+          main
         </div>
         <span className="flex items-center gap-2 text-xs text-muted-foreground"><Monitor className="h-4 w-4" aria-hidden="true" />Evento online</span>
       </div>
