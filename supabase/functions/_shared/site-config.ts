@@ -5,8 +5,8 @@ export const NEWS_PRICE = 5;
 export const EVENT_PRICES = { acesso: 97, empreendedor: 180, vip: 290 } as const;
 export const ADMIN_EMAIL = 'bmw.kojak@gmail.com';
 export const AD_PLANS = {
-  basico: { nome: 'Básico', valor: null as number | null, dias: null as number | null }, // TODO: preço e prazo de exibição.
-  premium: { nome: 'Premium', valor: null as number | null, dias: null as number | null }, // TODO: preço e prazo de exibição.
+  basico: { nome: 'Básico', valor: 29.9 as number | null, dias: 30 as number | null },
+  premium: { nome: 'Premium', valor: 39.9 as number | null, dias: 30 as number | null },
 };
 export const CUSTOM_DOMAIN: string = ''; // TODO: domínio próprio completo, ex.: https://seu-dominio.com (sem barra final).
 export const ALLOWED_ORIGINS: string[] = [
