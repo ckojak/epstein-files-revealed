@@ -1,16 +1,16 @@
-import { ArrowDown, AtSign, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, AtSign, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { GrupoVipButton } from "@/components/evento/GrupoVipButton";
-import { SiteNav } from "@/components/evento/SiteNav";
-import { PLANOS } from "@/config/evento";
-import { PALESTRANTES, PARCEIROS } from "@/config/palestrantes";
+import { MODULOS } from "@/config/modulos";
+import { PALESTRANTES } from "@/config/palestrantes";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { EventCheckout } from "@/components/evento/EventCheckout";
 import { Countdown } from "@/components/evento/Countdown";
+import { NewtookHero } from "@/components/evento/NewtookHero";
+import { DestaquesPlataforma } from "@/components/evento/DestaquesPlataforma";
 import { PromotionSections, SponsorsSection, PublishedAds, SponsorCards } from "@/components/evento/PromotionSections";
 import { useEventPublic } from "@/hooks/useEventPublic";
-import { ALLOWED_ORIGINS } from "@/config/site";
+import { ALLOWED_ORIGINS, EVENT_DATE } from "@/config/site";
 import { SPONSORS } from "@/config/sponsors";
 import workspace from "@/assets/entrepreneur-workspace.png.asset.json";
 
@@ -25,12 +25,14 @@ const blocos = [
 const publico = ["Trabalhadores", "Profissionais autônomos", "Pessoas desempregadas", "Pequenos empreendedores", "Quem deseja iniciar um negócio"];
 const perguntas = [
   ["Quando será o evento?", "O evento será em 20 de dezembro de 2026. Horário e plataforma serão divulgados no canal do WhatsApp."],
-  ["Como faço para pagar?", "Escolha seu plano e pague pelo Mercado Pago, após ler e aceitar os Termos de Serviço."],
-  ["Recebo certificado?", "O Plano 1 inclui certificado digital de participação no evento."],
+  ["Como faço para comprar?", "Escolha seu módulo e clique em “Quero adquirir o meu”. A compra é feita no site da PremierPass. Leia os Termos de Serviço antes de comprar."],
+  ["Recebo certificado?", "O Módulo 1 inclui certificado digital de participação no evento."],
   ["A mentoria é individual?", "Não, é coletiva."],
   ["Tem garantia de resultado?", "Não. O evento oferece conhecimento e orientação; os resultados dependem de cada pessoa."],
 ];
-const avisoGrupo = "Vendas abertas. Escolha seu plano para participar da live privada e acompanhe os avisos no canal do WhatsApp.";
+const avisoGrupo = "Vendas abertas. Escolha seu módulo para participar da live privada e acompanhe os avisos no canal do WhatsApp.";
+
+const dataEvento = new Date(`${EVENT_DATE}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
 
 function InstagramLink({ instagram }: { instagram?: string }) {
   const handle = instagram?.trim().replace(/^@+/, "");
@@ -56,17 +58,16 @@ const Index = () => {
         </div>
         <span className="flex items-center gap-2 text-xs text-muted-foreground"><Monitor className="h-4 w-4" aria-hidden="true" />Evento online</span>
       </div>
-      <SiteNav />
     </header>
 
     <main>
       <PublishedAds items={data?.ads ?? []} position="hero" />
+      <NewtookHero />
       <section className="relative isolate overflow-hidden border-b border-border">
         <img src={`${ALLOWED_ORIGINS[0]}${workspace.url}`} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-40 md:opacity-65" />
         <div className="absolute inset-0 -z-10 bg-background/55 md:bg-background/35" />
         <div className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:px-8 md:pb-20 md:pt-20">
           <div className="max-w-2xl">
-            <Button asChild variant="outline" className="mb-7 h-auto w-full max-w-xl whitespace-normal py-4 text-left leading-6"><Link to="/noticias">Notícias exclusivas em tempo real, atualizadas todo dia: Banco Master, caso Epstein e mais</Link></Button>
             <p className="mb-7 flex items-center gap-2 text-xs font-medium leading-relaxed text-primary"><span className="h-px w-7 shrink-0 bg-primary" />Evento online · Network Gestões e Negócios</p>
             <h1 className="event-heading text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">Mente de<br />Empreendedor</h1>
             <p className="mt-5 text-xl font-medium text-primary sm:text-2xl">Do Funcionário ao Empresário</p>
@@ -74,13 +75,15 @@ const Index = () => {
             <Countdown />
             <p className="mb-4 text-sm font-semibold leading-7">A live é ao vivo, PRIVADA e exclusiva para assinantes (não será pública).</p>
             <p className="mb-6 text-sm leading-7 text-muted-foreground">Após a compra, você tem 30 dias de acompanhamento com um mentor para tirar dúvidas e destravar seu crescimento.</p>
-            <Button asChild className="mb-4 h-auto min-h-14 w-full max-w-sm py-4"><a href="#planos">Escolher meu plano</a></Button>
+            <Button asChild className="mb-4 h-auto min-h-14 w-full max-w-sm py-4"><a href="#modulos">Ver módulos e ingressos</a></Button>
             <div className="opacity-85"><GrupoVipButton /></div>
             <p className="mt-4 max-w-sm text-xs leading-6 text-muted-foreground">Evento em 20/12/2026. Horário, plataforma e avisos no canal do WhatsApp.</p>
           </div>
           <div className="mt-10 flex items-center gap-3 text-xs text-muted-foreground md:mt-14"><ArrowDown className="h-4 w-4 text-primary" aria-hidden="true" />Conhecimento. Visão. Primeiro passo.</div>
         </div>
       </section>
+
+      <DestaquesPlataforma />
 
       <section className="border-b border-border px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
@@ -115,14 +118,16 @@ const Index = () => {
         </div>
       </section>
 
-      <section id="planos" className="scroll-mt-6 border-y border-border bg-secondary/40 px-5 py-12 md:px-8 md:py-16">
+      <section id="modulos" className="scroll-mt-6 border-y border-border bg-secondary/40 px-5 py-12 md:px-8 md:py-16">
+        <span id="planos" className="block scroll-mt-6" />
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 text-center"><p className="mb-3 text-xs font-semibold uppercase text-primary">Planos de participação</p><h2 className="event-heading text-3xl md:text-4xl">Escolha o seu próximo passo.</h2><p className="mt-4 text-sm text-muted-foreground">Vendas abertas · Live privada + 30 dias de acompanhamento.</p></div>
-          <div className="grid items-stretch gap-4 lg:grid-cols-3">{PLANOS.map((plano) => <article key={plano.numero} className={`flex flex-col rounded-lg border bg-card p-6 md:p-7 ${plano.numero === "03" ? "border-primary/60" : "border-border"}`}>
-            <p className="text-xs text-primary">Plano {Number(plano.numero)}</p><h3 className="mt-3 text-xl font-semibold">{plano.nome}</h3><p className="mt-5 border-b border-border pb-6 text-3xl font-semibold">{plano.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
-            <ul className="mt-6 space-y-4">{plano.beneficios.map((beneficio) => <li key={beneficio} className="flex gap-3 text-sm leading-6 text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{beneficio}</li>)}</ul>
-            {"observacao" in plano && <p className="mt-6 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">{plano.observacao}</p>}
-            <div className="mt-auto pt-7"><EventCheckout product={plano.produto} label={`Comprar ${plano.nome}`} /></div>
+          <div className="mb-8 text-center"><p className="mb-3 text-xs font-semibold uppercase text-primary">Próximo evento · {dataEvento}</p><h2 className="event-heading text-3xl md:text-4xl">Escolha o seu módulo.</h2><p className="mt-4 text-sm text-muted-foreground">Live privada + 30 dias de acompanhamento. A compra é feita no site da PremierPass.</p></div>
+          <div className="grid items-stretch gap-4 lg:grid-cols-3">{MODULOS.map((modulo) => <article key={modulo.numero} className={`flex flex-col rounded-lg border bg-card p-6 md:p-7 ${modulo.numero === "03" ? "border-primary/60" : "border-border"}`}>
+            <p className="text-xs text-primary">Módulo {Number(modulo.numero)}</p><h3 className="mt-3 text-xl font-semibold">{modulo.nome}</h3><p className="mt-3 border-b border-border pb-6 text-sm leading-6 text-muted-foreground">{modulo.resumo}</p>
+            <ul className="mt-6 space-y-4">{modulo.conteudo.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
+            <div className="mt-auto pt-7">{modulo.premierPassUrl
+              ? <Button asChild className="h-auto min-h-12 w-full whitespace-normal px-4 py-3"><a href={modulo.premierPassUrl} target="_blank" rel="noopener noreferrer">Quero adquirir o meu<ArrowUpRight aria-hidden="true" /></a></Button>
+              : <Button disabled className="h-auto min-h-12 w-full whitespace-normal px-4 py-3">Ingressos em breve</Button>}</div>
           </article>)}</div>
           <div className="mx-auto mt-9 max-w-xl text-center"><p className="mb-6 text-base font-medium leading-7 text-primary">{avisoGrupo}</p><GrupoVipButton /></div>
         </div>
@@ -139,7 +144,7 @@ const Index = () => {
       <section className="px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
           <div><p className="mb-3 text-xs font-semibold uppercase text-primary">Histórias & negócios</p><h2 className="event-heading text-3xl leading-tight md:text-4xl">Vitrine de Empreendedores<br /><span className="text-primary">Central Notícias</span></h2></div>
-          <div className="space-y-5 text-sm leading-7 text-muted-foreground"><p>Participantes podem enviar um vídeo curto apresentando sua história, empresa, produto ou serviço. A equipe da Central Notícias seleciona conforme critério editorial.</p><p className="border-l-2 border-primary pl-5 text-foreground">A participação não significa publicação automática nem alcance garantido. Depende de autorização por escrito, seleção editorial e disponibilidade da página.</p><p>Plano 3 tem prioridade na análise, o que não garante publicação.</p></div>
+          <div className="space-y-5 text-sm leading-7 text-muted-foreground"><p>Participantes podem enviar um vídeo curto apresentando sua história, empresa, produto ou serviço. A equipe da Central Notícias seleciona conforme critério editorial.</p><p className="border-l-2 border-primary pl-5 text-foreground">A participação não significa publicação automática nem alcance garantido. Depende de autorização por escrito, seleção editorial e disponibilidade da página.</p><p>O Módulo 3 tem prioridade na análise, o que não garante publicação.</p></div>
         </div>
       </section>
 
