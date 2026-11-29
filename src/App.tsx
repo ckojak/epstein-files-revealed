@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Noticias from "./pages/Noticias";
 import SecretDashboard from "./pages/SecretDashboard";
 import ThankYou from "./pages/ThankYou";
 import Epstein from "./pages/Epstein";
@@ -20,6 +21,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/noticias" element={<Noticias />} />
           <Route path="/obrigado" element={<ThankYou />} />
           <Route path="/epstein" element={<Epstein />} />
           <Route path="/banco-master" element={<BancoMaster />} />
