@@ -1,7 +1,8 @@
-import { ArrowDown, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck, Video } from "lucide-react";
+import { ArrowDown, AtSign, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { GrupoVipButton } from "@/components/evento/GrupoVipButton";
 import { PLANOS } from "@/config/evento";
+import { PALESTRANTES, PARCEIROS } from "@/config/palestrantes";
 import workspace from "@/assets/entrepreneur-workspace.png.asset.json";
 
 const blocos = [
@@ -20,7 +21,19 @@ const perguntas = [
   ["A mentoria é individual?", "Não, é coletiva."],
   ["Tem garantia de resultado?", "Não. O evento oferece conhecimento e orientação; os resultados dependem de cada pessoa."],
 ];
-const avisoGrupo = "Entre no canal para não perder sua vaga. O pagamento será liberado em breve e avisaremos primeiro no canal.";
+const avisoGrupo = "Entre no canal agora e acompanhe a abertura das vagas. O pagamento será liberado em breve e avisaremos primeiro no canal.";
+
+function InstagramLink({ instagram }: { instagram?: string }) {
+  const handle = instagram?.trim().replace(/^@+/, "");
+  if (!handle) return null;
+
+  return (
+    <a href={`https://instagram.com/${encodeURIComponent(handle)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex max-w-full items-center gap-2 text-sm text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
+      <AtSign className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="min-w-0 break-all">@{handle}</span>
+    </a>
+  );
+}
 
 const Index = () => (
   <div className="event-theme min-h-screen bg-background text-foreground">
@@ -43,9 +56,9 @@ const Index = () => (
             <p className="mb-7 flex items-center gap-2 text-xs font-medium leading-relaxed text-primary"><span className="h-px w-7 shrink-0 bg-primary" />Evento online · Network Gestões e Negócios</p>
             <h1 className="event-heading text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">Mente de<br />Empreendedor</h1>
             <p className="mt-5 text-xl font-medium text-primary sm:text-2xl">Do Funcionário ao Empresário</p>
-            <p className="mb-8 mt-6 max-w-lg text-base leading-7 text-foreground/85">Você não precisa nascer empresário. Precisa desenvolver conhecimento, visão, disciplina e aprender a transformar oportunidades em negócios.</p>
+            <p className="mb-8 mt-6 max-w-lg text-base leading-7 text-foreground/85">Palestras ao vivo, convidados especiais e páginas parceiras reunidos para te mostrar que dá para sair do papel.</p>
             <GrupoVipButton />
-            <p className="mt-4 max-w-sm text-xs leading-6 text-muted-foreground">Entre no canal para não perder sua vaga. Data, horário e plataforma serão divulgados lá.</p>
+            <p className="mt-4 max-w-sm text-xs leading-6 text-muted-foreground">Entre no canal agora e fique por dentro do encontro. Data, horário e plataforma serão divulgados lá.</p>
           </div>
           <div className="mt-10 flex items-center gap-3 text-xs text-muted-foreground md:mt-14"><ArrowDown className="h-4 w-4 text-primary" aria-hidden="true" />Conhecimento. Visão. Primeiro passo.</div>
         </div>
@@ -60,14 +73,26 @@ const Index = () => (
 
       <section className="px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-3 text-xs font-semibold uppercase text-primary">O encontro</p>
-          <div className="flex flex-col justify-between gap-5 border-b border-border pb-8 md:flex-row md:items-end"><h2 className="event-heading text-3xl md:text-4xl">Conhecimento que vira direção.</h2><span className="flex items-center gap-2 text-sm text-muted-foreground"><Clock3 className="h-4 w-4 text-primary" aria-hidden="true" />Duração total estimada: 2h15</span></div>
-          <div className="grid gap-8 pt-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
-            <div><Mic2 className="mb-5 h-8 w-8 text-primary" aria-hidden="true" /><h3 className="event-heading text-3xl">Celso Menezes</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Empresário, mentor empresarial e palestrante</p><p className="mt-5 text-lg font-medium">Do Funcionário ao Empresário</p><p className="mt-2 text-sm text-primary">Palestra · 60 min</p></div>
-            <ol className="divide-y divide-border">{blocos.map((bloco, i) => <li key={bloco} className="flex gap-4 py-4 first:pt-0"><span className="min-w-6 text-xs text-primary">{String(i + 1).padStart(2, "0")}</span><span className="text-sm leading-6">{bloco}</span></li>)}</ol>
-          </div>
-          <div className="mt-8 flex flex-col gap-4 rounded-lg border border-border bg-card p-6 sm:flex-row sm:items-center sm:gap-6"><Video className="h-7 w-7 shrink-0 text-primary" aria-hidden="true" /><div className="flex-1"><h3 className="text-lg font-semibold">Convidado especial</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Oportunidades digitais (TikTok, TikTok Shop, aplicativos e assuntos relacionados)</p></div><span className="text-sm text-primary">45 min</span></div>
-          <p className="mt-5 text-xs leading-6 text-muted-foreground">Abertura 10 min · Palestra do Celso 60 min · Intervalo 5 min · Convidado 45 min · Encerramento 15 min</p>
+           <p className="mb-3 text-xs font-semibold uppercase text-primary">Quem vai estar com você</p>
+           <div className="flex flex-col justify-between gap-5 border-b border-border pb-8 md:flex-row md:items-end"><h2 className="event-heading text-3xl md:text-4xl">Palestrantes e convidados especiais</h2><span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground"><Clock3 className="h-4 w-4 text-primary" aria-hidden="true" />Duração total estimada: 2h15</span></div>
+           <div className="grid gap-4 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+             {PALESTRANTES.map((palestrante) => <article key={palestrante.tema} className="min-w-0 rounded-lg border border-border bg-card p-6">
+               <Mic2 className="mb-5 h-7 w-7 text-primary" aria-hidden="true" />
+               <h3 className="event-heading break-words text-2xl">{palestrante.nome || "Convidado Especial"}</h3>
+               <p className="mt-3 text-sm leading-6 text-muted-foreground">{palestrante.descricao}</p>
+               <p className="mt-5 text-lg font-medium leading-7">{palestrante.tema}</p>
+               <p className="mt-2 text-sm text-primary">{palestrante.duracao}</p>
+               <InstagramLink instagram={palestrante.instagram} />
+             </article>)}
+           </div>
+           <p className="mt-6 text-xs leading-6 text-muted-foreground">Abertura 10 min · Palestra principal 60 min · Intervalo 5 min · Convidados 45 min · Encerramento 15 min</p>
+         </div>
+       </section>
+
+       <section className="border-t border-border px-5 py-12 md:px-8 md:py-16">
+         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
+           <div><p className="mb-3 text-xs font-semibold uppercase text-primary">No palco principal</p><h2 className="event-heading text-3xl md:text-4xl">Da ideia ao primeiro passo.</h2><p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">Uma nova visão, decisões mais conscientes e um plano para colocar suas ideias em movimento.</p></div>
+           <ol className="divide-y divide-border">{blocos.map((bloco, i) => <li key={bloco} className="flex gap-4 py-4 first:pt-0"><span className="min-w-6 text-xs text-primary">{String(i + 1).padStart(2, "0")}</span><span className="text-sm leading-6">{bloco}</span></li>)}</ol>
         </div>
       </section>
 
@@ -83,7 +108,21 @@ const Index = () => (
         </div>
       </section>
 
-      <section className="px-5 py-12 md:px-8 md:py-16">
+       <section className="border-b border-border px-5 py-12 md:px-8 md:py-16">
+         <div className="mx-auto max-w-6xl">
+           <p className="mb-3 text-xs font-semibold uppercase text-primary">Conexões que somam</p>
+           <h2 className="event-heading text-3xl md:text-4xl">Páginas parceiras</h2>
+           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+             {PARCEIROS.map((parceiro) => <article key={parceiro.nome} className="min-w-0 rounded-lg border border-border bg-card p-6">
+               <BriefcaseBusiness className="mb-4 h-6 w-6 text-primary" aria-hidden="true" />
+               <h3 className="break-words text-xl font-semibold">{parceiro.nome}</h3>
+               <InstagramLink instagram={parceiro.instagram} />
+             </article>)}
+           </div>
+         </div>
+       </section>
+
+       <section className="px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
           <div><p className="mb-3 text-xs font-semibold uppercase text-primary">Histórias & negócios</p><h2 className="event-heading text-3xl leading-tight md:text-4xl">Vitrine de Empreendedores<br /><span className="text-primary">Central Notícias</span></h2></div>
           <div className="space-y-5 text-sm leading-7 text-muted-foreground"><p>Participantes podem enviar um vídeo curto apresentando sua história, empresa, produto ou serviço. A equipe da Central Notícias seleciona conforme critério editorial.</p><p className="border-l-2 border-primary pl-5 text-foreground">A participação não significa publicação automática nem alcance garantido. Depende de autorização por escrito, seleção editorial e disponibilidade da página.</p><p>Plano 3 tem prioridade na análise, o que não garante publicação.</p></div>
@@ -99,10 +138,10 @@ const Index = () => (
       </section>
 
       <section className="border-t border-border bg-secondary/40 px-5 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-2xl text-center"><Lightbulb className="mx-auto mb-5 h-7 w-7 text-primary" aria-hidden="true" /><h2 className="event-heading text-3xl leading-tight md:text-4xl">O seu próximo capítulo<br />começa com conhecimento.</h2><p className="mx-auto mb-7 mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{avisoGrupo}</p><GrupoVipButton /><p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground"><MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />Data, horário e plataforma no canal do WhatsApp.</p></div>
+         <div className="mx-auto max-w-2xl text-center"><Lightbulb className="mx-auto mb-5 h-7 w-7 text-primary" aria-hidden="true" /><h2 className="event-heading text-3xl leading-tight md:text-4xl">Seu próximo capítulo<br />começa agora.</h2><p className="mx-auto mb-7 mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{avisoGrupo}</p><GrupoVipButton /><p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground"><MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />Data, horário e plataforma no canal do WhatsApp.</p></div>
       </section>
     </main>
-    <footer className="border-t border-border px-5 py-7 text-center text-xs leading-6 text-muted-foreground">Realização: Network Gestões e Negócios · Palestrante: Celso Menezes</footer>
+     <footer className="border-t border-border px-5 py-7 text-center text-xs leading-6 text-muted-foreground">Realização: Network Gestões e Negócios · Com Celso Menezes, convidados especiais e páginas parceiras</footer>
   </div>
 );
 
