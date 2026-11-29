@@ -9,6 +9,7 @@ import { EventCheckout } from "@/components/evento/EventCheckout";
 import { Countdown } from "@/components/evento/Countdown";
 import { PromotionSections, SponsorsSection, PublishedAds, SponsorCards } from "@/components/evento/PromotionSections";
 import { useEventPublic } from "@/hooks/useEventPublic";
+import { ALLOWED_ORIGINS } from "@/config/site";
 import { SPONSORS } from "@/config/sponsors";
 import workspace from "@/assets/entrepreneur-workspace.png.asset.json";
 
@@ -60,7 +61,7 @@ const Index = () => {
     <main>
       <PublishedAds items={data?.ads ?? []} position="hero" />
       <section className="relative isolate overflow-hidden border-b border-border">
-        <img src={workspace.url} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-40 md:opacity-65" />
+        <img src={`${ALLOWED_ORIGINS[0]}${workspace.url}`} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-40 md:opacity-65" />
         <div className="absolute inset-0 -z-10 bg-background/55 md:bg-background/35" />
         <div className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:px-8 md:pb-20 md:pt-20">
           <div className="max-w-2xl">

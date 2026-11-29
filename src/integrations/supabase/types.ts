@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           accepted_at: string
           asset_path: string
+          contracted_days: number | null
           created_at: string
           destination_url: string
           email: string
@@ -35,11 +36,13 @@ export type Database = {
           status: string
           terms_version: string
           user_agent: string | null
+          video_checked: boolean
           whatsapp: string
         }
         Insert: {
           accepted_at?: string
           asset_path: string
+          contracted_days?: number | null
           created_at?: string
           destination_url: string
           email: string
@@ -57,11 +60,13 @@ export type Database = {
           status?: string
           terms_version: string
           user_agent?: string | null
+          video_checked?: boolean
           whatsapp: string
         }
         Update: {
           accepted_at?: string
           asset_path?: string
+          contracted_days?: number | null
           created_at?: string
           destination_url?: string
           email?: string
@@ -79,6 +84,7 @@ export type Database = {
           status?: string
           terms_version?: string
           user_agent?: string | null
+          video_checked?: boolean
           whatsapp?: string
         }
         Relationships: []

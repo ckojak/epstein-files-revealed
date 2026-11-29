@@ -66,7 +66,7 @@ export async function syncPayment(paymentId:string){
  const {data:updated,error}=await client.from('payments').update({status,amount:record.amount,mercadopago_payment_id:paymentId}).eq('id',record.id).eq('status',oldStatus).select('*').maybeSingle();
  if(error)throw new Error('Falha ao atualizar pagamento');
  if(!updated){const {data:current}=await client.from('payments').select('*').eq('id',record.id).single();return {payment,record:current};}
- if(updated.ad_id){const {error:adError}=await client.from('ad_requests').update({payment_status:status}).eq('id',updated.ad_id);if(adError)throw new Error('Falha ao atualizar anúncio');}
+ if(updated.ad_id){const adPlan=AD_PLANS[updated.product==='ad_premium'?'premium':'basico'];const {error:adError}=await client.from('ad_requests').update({payment_status:status,...(status==='approved'&&adPlan.dias?{contracted_days:adPlan.dias}:{})}).eq('id',updated.ad_id);if(adError)throw new Error('Falha ao atualizar anúncio');}
  return {payment,record:updated};
 }
 export async function confirmPurchase(purchase:string){

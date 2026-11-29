@@ -96,9 +96,12 @@ Deno.serve(async req => {
         else {
           patch=z.object({empresa:z.string().trim().min(1).max(120),destination_url:httpsUrl,status:statusSchema,starts_at:z.string().datetime().nullable(),ends_at:z.string().datetime().nullable()}).parse(raw.patch);
           if(patch.status==='aprovado') {
-            const {data:ad}=await client.from('ad_requests').select('payment_status,media_seconds,plano').eq('id',id).maybeSingle();
+            const {data:ad}=await client.from('ad_requests').select('payment_status,media_seconds,plano,contracted_days').eq('id',id).maybeSingle();
             if(!ad || ad.payment_status!=='approved') return json({error:'Aprovação exige pagamento confirmado pelo Mercado Pago.'},400);
             if(!patch.starts_at || !patch.ends_at || Date.parse(String(patch.ends_at))<=Date.parse(String(patch.starts_at))) return json({error:'Defina um período de exibição válido.'},400);
+            const days=(Date.parse(String(patch.ends_at))-Date.parse(String(patch.starts_at)))/86400000;
+            if(!ad.contracted_days || days>ad.contracted_days) return json({error:'O período deve respeitar o prazo contratado e pago.'},400);
+            patch.video_checked=ad.plano==='premium'?raw.video_checked===true:false;
             // Admin must inspect the submitted clip and verify actual duration before approving.
             if(ad.plano==='premium' && raw.video_checked!==true) return json({error:'Confira o vídeo e confirme duração de até 30 segundos.'},400);
           }
