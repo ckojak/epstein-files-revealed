@@ -108,9 +108,8 @@ const Cursos = () => {
               <BookOpen className="mb-5 h-7 w-7 text-primary" aria-hidden="true" />
               <h3 className="text-xl font-semibold">{vip?.nome ?? "VIP Mentoria"}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">Mentoria coletiva exclusiva com profissional do mercado digital e orientação para estruturar uma ideia de negócio. A mentoria é coletiva, não individual. Vagas limitadas.</p>
-              {vip && <p className="mt-5 text-3xl font-semibold">{vip.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>}
               <Button asChild className="mt-6 h-auto min-h-12 w-full max-w-xs py-3">
-                <a href="/#planos">Ver planos do evento</a>
+                <a href="/#modulos">Ver módulos do evento</a>
               </Button>
             </article>
           </div>
