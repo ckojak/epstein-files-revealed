@@ -1,6 +1,7 @@
 import { ArrowDown, AtSign, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { GrupoVipButton } from "@/components/evento/GrupoVipButton";
+import { SiteNav } from "@/components/evento/SiteNav";
 import { PLANOS } from "@/config/evento";
 import { PALESTRANTES, PARCEIROS } from "@/config/palestrantes";
 import { Link } from "react-router-dom";
@@ -55,7 +56,7 @@ const Index = () => {
         </div>
         <span className="flex items-center gap-2 text-xs text-muted-foreground"><Monitor className="h-4 w-4" aria-hidden="true" />Evento online</span>
       </div>
-      <nav className="mx-auto mt-4 flex max-w-6xl flex-wrap gap-3 text-xs"><Button variant="ghost" size="sm" asChild><a href="#planos">Planos</a></Button><Button variant="ghost" size="sm" asChild><a href="#divulgue">Divulgue sua empresa conosco</a></Button><Button variant="ghost" size="sm" asChild><Link to="/influencers">Influencers</Link></Button><Button variant="ghost" size="sm" asChild><Link to="/speakers">Palestrante</Link></Button><Button variant="ghost" size="sm" asChild><Link to="/eventos">Eventos</Link></Button></nav>
+      <SiteNav />
     </header>
 
     <main>
