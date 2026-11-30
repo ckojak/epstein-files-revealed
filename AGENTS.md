@@ -7,3 +7,4 @@
 - Use server-validated guest submissions and private signed uploads; expose only approved public projections, never contact or acceptance data.
 - Gate event access with hashed, unguessable purchase tokens and provider-verified payment amounts; URL status flags never grant access.
 - Require verified email plus protected admin role server-side and in RLS; publish ads only with verified payment, manual approval and an active display period.
+- Define shared lesson, block and quiz types in the course-content directory index so course modules resolve the same typed contract without runtime dependencies.
