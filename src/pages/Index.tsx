@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BriefcaseBusiness, Monitor, Ticket } from "lucide-react";
+import { BriefcaseBusiness, Image, Monitor, Ticket, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/evento/Countdown";
 import { DestaquesPlataforma } from "@/components/evento/DestaquesPlataforma";
 import { FloatingAssistant } from "@/components/evento/FloatingAssistant";
 import { NewtookHero } from "@/components/evento/NewtookHero";
-import { PublishedAds } from "@/components/evento/PromotionSections";
-import { EVENT_DATE } from "@/config/site";
+import { PublishedAds, SponsorsSection } from "@/components/evento/PromotionSections";
+import { AD_PLANS, EVENT_DATE } from "@/config/site";
 import { useEventPublic } from "@/hooks/useEventPublic";
 
 const dataEvento = new Date(`${EVENT_DATE}T12:00:00`).toLocaleDateString("pt-BR", {
@@ -24,7 +24,6 @@ const HASH_PARA_ROTA: Record<string, string> = {
   "#palestrantes": "/ingressos",
   "#divulgue": "/divulgue",
   "#seja-palestrante": "/divulgue",
-  "#patrocinadores": "/divulgue",
 };
 
 const Index = () => {
@@ -59,7 +58,37 @@ const Index = () => {
         <NewtookHero />
         <DestaquesPlataforma />
 
-        <section className="border-b border-border px-5 py-10 md:px-8">
+        <section className="border-b border-border px-5 py-12 md:px-8 md:py-16">
+          <div className="mx-auto max-w-6xl">
+            <p className="mb-3 text-xs font-semibold uppercase text-primary">Sua marca em movimento</p>
+            <h2 className="event-heading text-3xl md:text-4xl">Planos de divulgação</h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {(["basico", "premium"] as const).map((plan) => (
+                <article key={plan} className="flex flex-col gap-4 rounded-lg border border-border bg-card p-6">
+                  {plan === "basico" ? <Image className="text-primary" /> : <Video className="text-primary" />}
+                  <h3 className="text-xl font-semibold">{AD_PLANS[plan].nome.toUpperCase()}</h3>
+                  <p className="text-sm leading-7 text-muted-foreground">
+                    {plan === "basico"
+                      ? "Empresa em foto/banner na parte de baixo do site + divulgação nas páginas @tvoculta e @centralnoticiaspr."
+                      : "Tudo do Básico + vídeo pequeno no topo do site + destaque nas páginas @tvoculta e @centralnoticiaspr."}
+                  </p>
+                  <p className="text-sm text-primary">
+                    {AD_PLANS[plan].valor === null
+                      ? "Valor e prazo sob consulta"
+                      : `${AD_PLANS[plan].valor?.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · ${AD_PLANS[plan].dias ?? "prazo a combinar"} dias`}
+                  </p>
+                  <Button asChild className="mt-auto h-auto min-h-12 w-full whitespace-normal py-3">
+                    <Link to="/divulgue">Quero divulgar</Link>
+                  </Button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <SponsorsSection items={data?.sponsors ?? []} />
+
+        <section className="border-t border-border px-5 py-10 md:px-8">
           <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 md:p-8">
             <p className="text-xs font-semibold uppercase text-primary">Próximo evento · {dataEvento}</p>
             <h2 className="event-heading mt-3 text-3xl md:text-4xl">Mente de Empreendedor</h2>
