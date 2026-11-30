@@ -19,6 +19,8 @@ import Speakers from "./pages/Speakers";
 import Eventos from "./pages/Eventos";
 import Cursos from "./pages/Cursos";
 import Empresas from "./pages/Empresas";
+import Ingressos from "./pages/Ingressos";
+import Divulgue from "./pages/Divulgue";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +32,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/ingressos" element={<Ingressos />} />
+          <Route path="/divulgue" element={<Divulgue />} />
           <Route path="/noticias" element={<Noticias />} />
           <Route path="/influencers" element={<Influencers />} />
           <Route path="/speakers" element={<Speakers />} />
@@ -50,6 +54,5 @@ const App = () => (
     </TooltipProvider>
   </QueryClientProvider>
 );
-
 
 export default App;
