@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, AtSign, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, AtSign, BriefcaseBusiness, Check, Clock3, Lightbulb, MessageCircle, Mic2, Monitor, ShieldCheck } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { GrupoVipButton } from "@/components/evento/GrupoVipButton";
 import { MODULOS } from "@/config/modulos";
@@ -10,9 +10,8 @@ import { NewtookHero } from "@/components/evento/NewtookHero";
 import { DestaquesPlataforma } from "@/components/evento/DestaquesPlataforma";
 import { PromotionSections, SponsorsSection, PublishedAds, SponsorCards } from "@/components/evento/PromotionSections";
 import { useEventPublic } from "@/hooks/useEventPublic";
-import { ALLOWED_ORIGINS, EVENT_DATE } from "@/config/site";
+import { EVENT_DATE } from "@/config/site";
 import { SPONSORS } from "@/config/sponsors";
-import workspace from "@/assets/entrepreneur-workspace.png.asset.json";
 
 const blocos = [
   "A mentalidade de quem empreende",
@@ -63,27 +62,19 @@ const Index = () => {
     <main>
       <PublishedAds items={data?.ads ?? []} position="hero" />
       <NewtookHero />
-      <section className="relative isolate overflow-hidden border-b border-border">
-        <img src={`${ALLOWED_ORIGINS[0]}${workspace.url}`} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-40 md:opacity-65" />
-        <div className="absolute inset-0 -z-10 bg-background/55 md:bg-background/35" />
-        <div className="mx-auto max-w-6xl px-5 pb-12 pt-12 md:px-8 md:pb-20 md:pt-20">
-          <div className="max-w-2xl">
-            <p className="mb-7 flex items-center gap-2 text-xs font-medium leading-relaxed text-primary"><span className="h-px w-7 shrink-0 bg-primary" />Evento online · Network Gestões e Negócios</p>
-            <h1 className="event-heading text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">Mente de<br />Empreendedor</h1>
-            <p className="mt-5 text-xl font-medium text-primary sm:text-2xl">Do Funcionário ao Empresário</p>
-            <p className="mb-8 mt-6 max-w-lg text-base leading-7 text-foreground/85">Palestras ao vivo, convidados especiais e páginas parceiras reunidos para te mostrar que dá para sair do papel.</p>
-            <Countdown />
-            <p className="mb-4 text-sm font-semibold leading-7">A live é ao vivo, PRIVADA e exclusiva para assinantes (não será pública).</p>
-            <p className="mb-6 text-sm leading-7 text-muted-foreground">Após a compra, você tem 30 dias de acompanhamento com um mentor para tirar dúvidas e destravar seu crescimento.</p>
-            <Button asChild className="mb-4 h-auto min-h-14 w-full max-w-sm py-4"><a href="#modulos">Ver módulos e ingressos</a></Button>
-            <div className="opacity-85"><GrupoVipButton /></div>
-            <p className="mt-4 max-w-sm text-xs leading-6 text-muted-foreground">Evento em 20/12/2026. Horário, plataforma e avisos no canal do WhatsApp.</p>
-          </div>
-          <div className="mt-10 flex items-center gap-3 text-xs text-muted-foreground md:mt-14"><ArrowDown className="h-4 w-4 text-primary" aria-hidden="true" />Conhecimento. Visão. Primeiro passo.</div>
-        </div>
-      </section>
 
       <DestaquesPlataforma />
+
+      <section className="border-b border-border px-5 py-10 md:px-8">
+        <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 md:p-8">
+          <p className="text-xs font-semibold uppercase text-primary">Próximo evento · {dataEvento}</p>
+          <h2 className="event-heading mt-3 text-3xl md:text-4xl">Mente de Empreendedor</h2>
+          <p className="mt-2 text-lg font-medium text-primary">Do Funcionário ao Empresário</p>
+          <p className="mb-6 mt-3 max-w-xl text-sm leading-7 text-muted-foreground">Live privada com palestras ao vivo e 30 dias de acompanhamento com um mentor.</p>
+          <Countdown />
+          <Button asChild className="mt-2 h-auto min-h-12 w-full max-w-sm py-3"><a href="#modulos">Ver módulos e ingressos</a></Button>
+        </div>
+      </section>
 
       <section className="border-b border-border px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
