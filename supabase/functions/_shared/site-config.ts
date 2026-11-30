@@ -19,6 +19,6 @@ export const SKILLLINK_URL: string = ''; // TODO: URL oficial dos cursos contrat
 export const ACCESS_VIDEOS: string[] = ['', '']; // TODO: URLs HTTPS de dois vídeos de 1 minuto.
 export const COURSE_CARDS: { titulo: string; descricao: string; url?: string }[] = []; // TODO: títulos reais, descrições e URLs dos cursos SkillLink.
 export const LEGAL = { organizador: 'Network Gestões e Negócios', documento: '', endereco: '', email: '' }; // TODO: CNPJ/CPF, endereço e contato para suporte/LGPD/reembolso.
-export const AD_CONTACT_URL = 'https://wa.me/?text='; // TODO: inserir número oficial entre / e ?; padrão permite escolher contato, sem número inventado.
+export const AD_CONTACT_URL = 'https://wa.me/5521979934676?text='; // TODO: inserir número oficial entre / e ?; padrão permite escolher contato, sem número inventado.
 
 export const EMAIL_FROM: string = 'Network Gestões e Negócios <onboarding@resend.dev>'; // TODO: remetente com domínio verificado no Resend para enviar a qualquer comprador.
