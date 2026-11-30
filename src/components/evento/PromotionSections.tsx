@@ -1,10 +1,11 @@
 import { ApplicationForm } from './ApplicationForm';
 import { contactUrl } from '@/config/modulos';
+import { AD_PLANS,AD_CONTACT_URL } from '@/config/site';
 import { SPONSORS,type Sponsor } from '@/config/sponsors';
 import { type PublicAd } from '@/hooks/useEventPublic';
 import { Button } from '@/components/ui/button';
 import { FloatingAssistant } from './FloatingAssistant';
-import { ArrowUpRight,Megaphone,MessageCircle,AtSign } from 'lucide-react';
+import { ArrowUpRight,AtSign,Image,Megaphone,MessageCircle,Video } from 'lucide-react';
 export function SponsorCards({items}:{items:Sponsor[]}){return <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map(item=><a key={item.instagram} href={item.url} target="_blank" rel="noopener noreferrer" className={`block min-w-0 cursor-pointer rounded-lg border bg-card p-6 transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-ring ${item.official?'border-primary/60':'border-border'}`}>{item.logo?<img src={item.logo} alt={item.nome} loading="lazy" className="mb-4 h-16 w-32 object-contain"/>:<AtSign className="mb-4 h-7 w-7 text-primary"/>}<h3 className="break-words text-xl font-semibold">{item.nome}</h3><p className="mt-3 flex items-center gap-2 break-all text-sm text-primary">@{item.instagram.replace(/^@/,'')}<ArrowUpRight className="shrink-0"/></p>{item.official&&<p className="mt-3 text-xs leading-5 text-muted-foreground">Páginas oficiais — Divulgação no site + nas nossas páginas</p>}</a>)}</div>;}
 function SponsorsCarousel({items}:{items:Sponsor[]}){
   if(!items.length)return null;
@@ -27,12 +28,22 @@ export function PromotionSections(){
       <div className="mx-auto max-w-6xl">
         <p className="mb-3 text-xs font-semibold uppercase text-primary">Sua marca em movimento</p>
         <h2 className="event-heading text-3xl md:text-4xl">Divulgue sua empresa conosco</h2>
-        <article className="mt-8 flex max-w-2xl flex-col gap-5 rounded-lg border border-border bg-card p-6 md:p-8">
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {(['basico','premium'] as const).map(plan=><article key={plan} className="flex flex-col gap-5 rounded-lg border border-border bg-card p-6">
+            {plan==='basico'?<Image className="text-primary"/>:<Video className="text-primary"/>}
+            <h3 className="text-xl font-semibold">{AD_PLANS[plan].nome.toUpperCase()}</h3>
+            <p className="text-sm leading-7 text-muted-foreground">{plan==='basico'?'Empresa em foto/banner na parte de baixo do site + divulgação nas páginas @tvoculta e @centralnoticiaspr.':'Tudo do Básico + vídeo pequeno no topo do site + destaque nas páginas @tvoculta e @centralnoticiaspr.'}</p>
+            <p className="text-sm text-primary">{AD_PLANS[plan].valor===null?'Valor e prazo sob consulta':`${AD_PLANS[plan].valor?.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} · ${AD_PLANS[plan].dias??'prazo a combinar'} dias`}</p>
+            {AD_PLANS[plan].valor===null&&<Button variant="ghost" asChild><a href={`${AD_CONTACT_URL}${encodeURIComponent(`Quero consultar o valor do anúncio ${AD_PLANS[plan].nome}`)}`} target="_blank" rel="noopener noreferrer">Consultar valor<ArrowUpRight/></a></Button>}
+            <ApplicationForm kind="ad" defaultPlan={plan} label="Quero divulgar"/>
+          </article>)}
+        </div>
+        <article className="mt-4 flex max-w-2xl flex-col gap-5 rounded-lg border border-border bg-card p-6 md:p-8">
           <Megaphone className="text-primary"/>
-          <p className="text-sm leading-7 text-muted-foreground">Sua empresa em foto ou vídeo no site e divulgação nas páginas @tvoculta e @centralnoticiaspr. Envie uma mensagem para a nossa equipe e receba a proposta ideal para o seu negócio.</p>
-          <Button asChild className="h-auto min-h-12 w-full whitespace-normal py-3 sm:w-auto"><a href={contactUrl('Quero divulgar minha empresa na Newtook.')} target="_blank" rel="noopener noreferrer"><MessageCircle/>Enviar mensagem</a></Button>
+          <p className="text-sm leading-7 text-muted-foreground">Prefere falar com a equipe? Envie uma mensagem e receba a proposta ideal para o seu negócio.</p>
+          <Button asChild variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3 sm:w-auto"><a href={contactUrl('Quero divulgar minha empresa na Newtook.')} target="_blank" rel="noopener noreferrer"><MessageCircle/>Enviar mensagem</a></Button>
         </article>
-        <p className="mt-5 text-xs leading-6 text-muted-foreground">A exibição depende de aprovação da equipe. Não há garantia de alcance, vendas ou resultado.</p>
+        <p className="mt-5 text-xs leading-6 text-muted-foreground">A exibição depende de pagamento aprovado, aprovação manual e prazo contratado. Não há garantia de alcance, vendas ou resultado.</p>
       </div>
     </section>
     <section id="seja-palestrante" className="border-t border-border px-5 py-12 md:px-8"><div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2"><div><p className="mb-3 text-xs font-semibold uppercase text-primary">Compartilhe sua experiência</p><h2 className="event-heading text-3xl">Palestrante</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">Seu nome e seu perfil aparecem no site e nossas páginas divulgam você. Participação sujeita à análise, autorização de imagem e condições combinadas.</p></div><div className="flex items-center"><ApplicationForm kind="speaker" label="Quero ser palestrante"/></div></div></section>
