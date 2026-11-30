@@ -65,17 +65,6 @@ const Index = () => {
 
       <DestaquesPlataforma />
 
-      <section className="border-b border-border px-5 py-10 md:px-8">
-        <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 md:p-8">
-          <p className="text-xs font-semibold uppercase text-primary">Próximo evento · {dataEvento}</p>
-          <h2 className="event-heading mt-3 text-3xl md:text-4xl">Mente de Empreendedor</h2>
-          <p className="mt-2 text-lg font-medium text-primary">Do Funcionário ao Empresário</p>
-          <p className="mb-6 mt-3 max-w-xl text-sm leading-7 text-muted-foreground">Live privada com palestras ao vivo e 30 dias de acompanhamento com um mentor.</p>
-          <Countdown />
-          <Button asChild className="mt-2 h-auto min-h-12 w-full max-w-sm py-3"><a href="#modulos">Ver módulos e ingressos</a></Button>
-        </div>
-      </section>
-
       <section className="border-b border-border px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
           <div><p className="mb-3 text-xs font-semibold uppercase text-primary">Para quem é</p><h2 className="event-heading text-3xl leading-tight md:text-4xl">Um novo caminho começa<br className="hidden lg:block" /> com uma nova visão.</h2><p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">Para reconhecer oportunidades, validar uma ideia e sair com um primeiro passo prático — respeitando o seu momento e a sua realidade.</p></div>
@@ -106,6 +95,16 @@ const Index = () => {
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
           <div><p className="mb-3 text-xs font-semibold uppercase text-primary">No palco principal</p><h2 className="event-heading text-3xl md:text-4xl">Da ideia ao primeiro passo.</h2><p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">Uma nova visão, decisões mais conscientes e um plano para colocar suas ideias em movimento.</p></div>
           <ol className="divide-y divide-border">{blocos.map((bloco, i) => <li key={bloco} className="flex gap-4 py-4 first:pt-0"><span className="min-w-6 text-xs text-primary">{String(i + 1).padStart(2, "0")}</span><span className="text-sm leading-6">{bloco}</span></li>)}</ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border px-5 py-10 md:px-8">
+        <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 md:p-8">
+          <p className="text-xs font-semibold uppercase text-primary">Próximo evento · {dataEvento}</p>
+          <h2 className="event-heading mt-3 text-3xl md:text-4xl">Mente de Empreendedor</h2>
+          <p className="mt-2 text-lg font-medium text-primary">Do Funcionário ao Empresário</p>
+          <p className="mb-6 mt-3 max-w-xl text-sm leading-7 text-muted-foreground">Live privada com palestras ao vivo e 30 dias de acompanhamento com um mentor.</p>
+          <Countdown />
         </div>
       </section>
 
