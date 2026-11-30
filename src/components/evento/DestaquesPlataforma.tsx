@@ -13,8 +13,8 @@ const CHIPS: Destino[] = [
   { rotulo: "Mentores", href: "/cursos" },
   { rotulo: "Cursos", href: "/cursos" },
   { rotulo: "Eventos", href: "/eventos" },
-  { rotulo: "Planos", href: "#modulos" },
-  { rotulo: "Publicidade", href: "#divulgue" },
+  { rotulo: "Planos", href: "/ingressos" },
+  { rotulo: "Publicidade", href: "/divulgue" },
 ];
 
 const CARDS: (Destino & { descricao: string; icone: ReactNode; imagem?: string; alt?: string })[] = [
@@ -23,7 +23,7 @@ const CARDS: (Destino & { descricao: string; icone: ReactNode; imagem?: string; 
   { rotulo: "Palestrantes", href: "/speakers", descricao: "Profissionais para eventos.", icone: <Mic2 className="h-12 w-12" aria-hidden="true" />, imagem: "/destaques/palestrantes.jpg", alt: "Celso Menezes" },
   { rotulo: "Últimas notícias", href: "/noticias", descricao: "Notícias exclusivas em tempo real: Banco Master, caso Epstein e mais.", icone: <Newspaper className="h-12 w-12" aria-hidden="true" /> },
   { rotulo: "Cursos e Mentorias", href: "/cursos", descricao: "Cursos práticos e mentoria para o próximo passo.", icone: <GraduationCap className="h-12 w-12" aria-hidden="true" /> },
-  { rotulo: "Planos e ingressos", href: "#modulos", descricao: "Veja as palestras e o que cada plano inclui, e adquira o seu ingresso.", icone: <Ticket className="h-12 w-12" aria-hidden="true" />, imagem: "/destaques/ingressos.jpg", alt: "Plateia em evento" },
+  { rotulo: "Planos e ingressos", href: "/ingressos", descricao: "Veja as palestras e o que cada plano inclui, e adquira o seu ingresso.", icone: <Ticket className="h-12 w-12" aria-hidden="true" />, imagem: "/destaques/ingressos.jpg", alt: "Plateia em evento" },
 ];
 
 const ehRota = (href: string) => href.startsWith("/");
@@ -70,7 +70,7 @@ export function DestaquesPlataforma() {
         <div className="mt-8 max-w-xl rounded-xl border border-border bg-card p-6">
           <p className="text-xl font-semibold">Quer divulgar seu negócio?</p>
           <p className="mt-2 text-sm leading-7 text-muted-foreground">Cadastre sua empresa na NEWTOOK e apresente sua marca para novos públicos.</p>
-          <Button asChild variant="outline" className="mt-5 h-auto min-h-12 py-3"><a href="#divulgue">Quero anunciar</a></Button>
+          <Button asChild variant="outline" className="mt-5 h-auto min-h-12 py-3"><Link to="/divulgue">Quero anunciar</Link></Button>
         </div>
       </div>
     </section>
