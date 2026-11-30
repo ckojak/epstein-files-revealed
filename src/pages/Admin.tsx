@@ -10,7 +10,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Loader2, LogOut, Mail, Pencil, Plus, Save } from 'lucide-react';
 
 type Table = 'ad_requests' | 'speaker_applications' | 'sponsors';
@@ -46,7 +52,9 @@ const labels: Record<Table, string> = {
 };
 
 export default function Admin() {
-  const [state, setState] = useState<'checking' | 'login' | 'allowed' | 'denied'>('checking');
+  const [state, setState] = useState<'checking' | 'login' | 'allowed' | 'denied'>(
+    'checking',
+  );
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -59,7 +67,9 @@ export default function Admin() {
     let active = true;
     async function check() {
       try {
-        const { data: { user } } = await supabase.auth.getUser();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
         if (!user) {
           if (active) setState('login');
           return;
@@ -70,7 +80,9 @@ export default function Admin() {
         if (active) setState('denied');
       }
     }
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
       setTimeout(check, 0);
     });
     check();
@@ -85,9 +97,12 @@ export default function Admin() {
     try {
       const data = await eventApi<{ items: Item[] }>('admin-list', { table });
       if (table === 'sponsors') {
-        const extras = SPONSORS
-          .filter((s) => !data.items.some((i) => i.instagram?.toLowerCase() === s.instagram.toLowerCase()))
-          .map((s) => ({ ...s, id: '', status: 'aprovado' }));
+        const extras = SPONSORS.filter(
+          (s) =>
+            !data.items.some(
+              (i) => i.instagram?.toLowerCase() === s.instagram.toLowerCase(),
+            ),
+        ).map((s) => ({ ...s, id: '', status: 'aprovado' }));
         setItems([...data.items, ...extras]);
       } else {
         setItems(data.items);
@@ -115,7 +130,11 @@ export default function Admin() {
       email: email.trim(),
       options: { emailRedirectTo: 'https://www.newtook.com.br/admin' },
     });
-    setMessage(error ? 'Não foi possível enviar o link. Tente novamente.' : 'Confira seu e-mail e abra o link para entrar.');
+    setMessage(
+      error
+        ? 'Não foi possível enviar o link. Tente novamente.'
+        : 'Confira seu e-mail e abra o link para entrar.',
+    );
     setBusy(false);
   }
 
@@ -152,7 +171,12 @@ export default function Admin() {
           ends_at: edit.ends_at ? new Date(edit.ends_at).toISOString() : null,
         };
       }
-      await eventApi('admin-save', { table, id: edit.id || undefined, patch, video_checked: videoChecked });
+      await eventApi('admin-save', {
+        table,
+        id: edit.id || undefined,
+        patch,
+        video_checked: videoChecked,
+      });
       setEdit(null);
       await load();
     } catch (err) {
@@ -164,7 +188,9 @@ export default function Admin() {
 
   const field = (key: keyof Item, label: string, type = 'text', max = 200) => (
     <div>
-      <label htmlFor={`admin-${key}`} className="mb-2 block text-sm">{label}</label>
+      <label htmlFor={`admin-${key}`} className="mb-2 block text-sm">
+        {label}
+      </label>
       <Input
         id={`admin-${key}`}
         type={type}
@@ -187,9 +213,14 @@ export default function Admin() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <h1 className="event-heading text-3xl">Administração</h1>
           <div className="flex gap-3">
-            <Button asChild variant="outline"><Link to="/">Ver site</Link></Button>
+            <Button asChild variant="outline">
+              <Link to="/">Ver site</Link>
+            </Button>
             {(state === 'allowed' || state === 'denied') && (
-              <Button variant="outline" onClick={() => supabase.auth.signOut()}><LogOut />Sair</Button>
+              <Button variant="outline" onClick={() => supabase.auth.signOut()}>
+                <LogOut />
+                Sair
+              </Button>
             )}
           </div>
         </div>
@@ -199,21 +230,39 @@ export default function Admin() {
         ) : state === 'login' ? (
           <form className="mx-auto max-w-md space-y-5 py-12" onSubmit={login}>
             <h2 className="text-xl font-semibold">Entrar por e-mail</h2>
-            <label htmlFor="admin-email" className="block text-sm">E-mail autorizado</label>
-            <Input id="admin-email" type="email" required maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} />
+            <label htmlFor="admin-email" className="block text-sm">
+              E-mail autorizado
+            </label>
+            <Input
+              id="admin-email"
+              type="email"
+              required
+              maxLength={255}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
             <Button type="submit" disabled={busy} className="w-full">
-              <Mail />{busy ? 'Enviando…' : 'Receber link de acesso'}
+              <Mail />
+              {busy ? 'Enviando…' : 'Receber link de acesso'}
             </Button>
           </form>
         ) : state === 'denied' ? (
-          <p role="alert" className="py-12 text-destructive">Acesso restrito ao administrador com e-mail verificado.</p>
+          <p role="alert" className="py-12 text-destructive">
+            Acesso restrito ao administrador com e-mail verificado.
+          </p>
         ) : (
           <>
             <Tabs value={table} onValueChange={(v) => setTable(v as Table)}>
               <TabsList className="mb-6 grid h-auto w-full grid-cols-3">
-                <TabsTrigger value="ad_requests" className="whitespace-normal">Anúncios</TabsTrigger>
-                <TabsTrigger value="speaker_applications" className="whitespace-normal">Palestrantes</TabsTrigger>
-                <TabsTrigger value="sponsors" className="whitespace-normal">Patrocinadores</TabsTrigger>
+                <TabsTrigger value="ad_requests" className="whitespace-normal">
+                  Anúncios
+                </TabsTrigger>
+                <TabsTrigger value="speaker_applications" className="whitespace-normal">
+                  Palestrantes
+                </TabsTrigger>
+                <TabsTrigger value="sponsors" className="whitespace-normal">
+                  Patrocinadores
+                </TabsTrigger>
               </TabsList>
             </Tabs>
 
@@ -221,22 +270,37 @@ export default function Admin() {
               <div className="mb-6 flex flex-wrap gap-3">
                 <Button
                   onClick={() => {
-                    setEdit({ id: '', status: 'aprovado', nome: '', instagram: '', url: '', logo: '', official: false });
+                    setEdit({
+                      id: '',
+                      status: 'aprovado',
+                      nome: '',
+                      instagram: '',
+                      url: '',
+                      logo: '',
+                      official: false,
+                    });
                     setVideoChecked(false);
                   }}
                 >
-                  <Plus />Novo patrocinador
+                  <Plus />
+                  Novo patrocinador
                 </Button>
                 {!items.length && (
                   <p className="text-sm leading-6 text-muted-foreground">
-                    As páginas configuradas no site continuam visíveis. Adicione um registro para administrar cada uma.
+                    As páginas configuradas no site continuam visíveis. Adicione um
+                    registro para administrar cada uma.
                   </p>
                 )}
-                {!items.length && SPONSORS.map((s) => (
-                  <Button key={s.instagram} variant="outline" onClick={() => setEdit({ ...s, id: '', status: 'aprovado' })}>
-                    Cadastrar @{s.instagram}
-                  </Button>
-                ))}
+                {!items.length &&
+                  SPONSORS.map((s) => (
+                    <Button
+                      key={s.instagram}
+                      variant="outline"
+                      onClick={() => setEdit({ ...s, id: '', status: 'aprovado' })}
+                    >
+                      Cadastrar @{s.instagram}
+                    </Button>
+                  ))}
               </div>
             )}
 
@@ -247,29 +311,52 @@ export default function Admin() {
             ) : (
               <div className="divide-y divide-border">
                 {items.map((item) => (
-                  <article key={item.id} className="grid gap-5 py-6 md:grid-cols-[180px_1fr_auto]">
+                  <article
+                    key={item.id}
+                    className="grid gap-5 py-6 md:grid-cols-[180px_1fr_auto]"
+                  >
                     {item.media ? (
                       item.plano === 'premium' ? (
-                        <video src={item.media} controls playsInline className="aspect-video w-full rounded-lg bg-secondary" />
+                        <video
+                          src={item.media}
+                          controls
+                          playsInline
+                          className="aspect-video w-full rounded-lg bg-secondary"
+                        />
                       ) : (
-                        <img src={item.media} alt={item.nome ?? item.empresa ?? 'Arquivo enviado'} className="aspect-video w-full rounded-lg object-contain" />
+                        <img
+                          src={item.media}
+                          alt={item.nome ?? item.empresa ?? 'Arquivo enviado'}
+                          className="aspect-video w-full rounded-lg object-contain"
+                        />
                       )
                     ) : item.logo ? (
-                      <img src={item.logo} alt={item.nome} className="h-20 w-32 object-contain" />
+                      <img
+                        src={item.logo}
+                        alt={item.nome}
+                        className="h-20 w-32 object-contain"
+                      />
                     ) : (
                       <div />
                     )}
                     <div className="min-w-0 space-y-2">
-                      <h2 className="break-words text-xl font-semibold">{item.nome ?? item.empresa}</h2>
+                      <h2 className="break-words text-xl font-semibold">
+                        {item.nome ?? item.empresa}
+                      </h2>
                       <p className="text-sm text-primary">
                         {item.status}
                         {item.payment_status && ` · Pagamento: ${item.payment_status}`}
                       </p>
                       <p className="break-all text-sm text-muted-foreground">
-                        {item.email} {item.whatsapp} {item.instagram && `@${item.instagram.replace(/^@/, '')}`}
+                        {item.email} {item.whatsapp}{' '}
+                        {item.instagram && `@${item.instagram.replace(/^@/, '')}`}
                       </p>
                       {item.tema && <p className="text-sm">{item.tema}</p>}
-                      {item.media_seconds && <p className="text-sm">Vídeo: {item.media_seconds.toFixed(1)} segundos</p>}
+                      {item.media_seconds && (
+                        <p className="text-sm">
+                          Vídeo: {item.media_seconds.toFixed(1)} segundos
+                        </p>
+                      )}
                     </div>
                     <Button
                       variant="outline"
@@ -279,14 +366,20 @@ export default function Admin() {
                         setMessage('');
                       }}
                     >
-                      <Pencil />Editar / analisar
+                      <Pencil />
+                      Editar / analisar
                     </Button>
                   </article>
                 ))}
               </div>
             )}
 
-            <Dialog open={Boolean(edit)} onOpenChange={(v) => { if (!v) setEdit(null); }}>
+            <Dialog
+              open={Boolean(edit)}
+              onOpenChange={(v) => {
+                if (!v) setEdit(null);
+              }}
+            >
               <DialogContent className="event-theme max-h-[90dvh] overflow-y-auto bg-background text-foreground">
                 <DialogHeader>
                   <DialogTitle>Editar {labels[table]}</DialogTitle>
@@ -300,13 +393,22 @@ export default function Admin() {
                         {field('starts_at', 'Início da exibição', 'datetime-local')}
                         {field('ends_at', 'Fim da exibição', 'datetime-local')}
                         <p className="text-xs text-muted-foreground">
-                          Aprovação exige pagamento confirmado. O intervalo deve respeitar o prazo contratado.
+                          Aprovação exige pagamento confirmado. O intervalo deve respeitar
+                          o prazo contratado.
                         </p>
                         {edit.plano === 'premium' && (
                           <>
-                            <video src={edit.media} controls playsInline className="aspect-video w-full bg-secondary" />
+                            <video
+                              src={edit.media}
+                              controls
+                              playsInline
+                              className="aspect-video w-full bg-secondary"
+                            />
                             <label className="flex gap-3 text-sm">
-                              <Checkbox checked={videoChecked} onCheckedChange={(v) => setVideoChecked(v === true)} />
+                              <Checkbox
+                                checked={videoChecked}
+                                onCheckedChange={(v) => setVideoChecked(v === true)}
+                              />
                               Conferi o conteúdo e o vídeo tem até 30 segundos.
                             </label>
                           </>
@@ -320,7 +422,13 @@ export default function Admin() {
                             {field('tema', 'Tema', 'text', 200)}
                             <label className="block text-sm">
                               Mini bio
-                              <Textarea maxLength={300} value={edit.bio ?? ''} onChange={(e) => setEdit({ ...edit, bio: e.target.value })} />
+                              <Textarea
+                                maxLength={300}
+                                value={edit.bio ?? ''}
+                                onChange={(e) =>
+                                  setEdit({ ...edit, bio: e.target.value })
+                                }
+                              />
                             </label>
                             {field('duracao', 'Duração (opcional)', 'text', 30)}
                           </>
@@ -329,7 +437,12 @@ export default function Admin() {
                             {field('url', 'URL', 'url', 2048)}
                             {field('logo', 'Logo HTTPS (opcional)', 'url', 2048)}
                             <label className="flex gap-3 text-sm">
-                              <Checkbox checked={edit.official ?? false} onCheckedChange={(v) => setEdit({ ...edit, official: v === true })} />
+                              <Checkbox
+                                checked={edit.official ?? false}
+                                onCheckedChange={(v) =>
+                                  setEdit({ ...edit, official: v === true })
+                                }
+                              />
                               Página oficial
                             </label>
                           </>
@@ -339,8 +452,13 @@ export default function Admin() {
                     )}
 
                     <label className="block text-sm">Status</label>
-                    <Select value={edit.status} onValueChange={(v) => setEdit({ ...edit, status: v })}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                    <Select
+                      value={edit.status}
+                      onValueChange={(v) => setEdit({ ...edit, status: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="pendente">Pendente</SelectItem>
                         <SelectItem value="aprovado">Aprovado</SelectItem>
@@ -348,9 +466,14 @@ export default function Admin() {
                       </SelectContent>
                     </Select>
 
-                    {message && <p role="alert" className="text-sm text-destructive">{message}</p>}
+                    {message && (
+                      <p role="alert" className="text-sm text-destructive">
+                        {message}
+                      </p>
+                    )}
                     <Button className="w-full" disabled={busy} onClick={save}>
-                      <Save />{busy ? 'Salvando…' : 'Salvar decisão'}
+                      <Save />
+                      {busy ? 'Salvando…' : 'Salvar decisão'}
                     </Button>
                   </div>
                 )}
@@ -359,7 +482,11 @@ export default function Admin() {
           </>
         )}
 
-        {message && !edit && <p role="status" className="mt-5 text-sm text-primary">{message}</p>}
+        {message && !edit && (
+          <p role="status" className="mt-5 text-sm text-primary">
+            {message}
+          </p>
+        )}
       </main>
     </div>
   );
