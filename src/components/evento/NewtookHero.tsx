@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 export function NewtookHero() {
@@ -12,7 +13,7 @@ export function NewtookHero() {
           <p className="mt-5 text-2xl font-semibold leading-tight md:text-3xl">Sua marca merece estar em evidência.</p>
           <p className="mt-3 text-base leading-7 text-muted-foreground">Notícias, empresas, influenciadores e oportunidades em um só lugar.</p>
           <Button asChild className="mt-6 h-auto min-h-14 w-full whitespace-normal py-4 text-base font-semibold uppercase">
-            <a href="#divulgue">Anuncie sua marca</a>
+            <Link to="/divulgue">Anuncie sua marca</Link>
           </Button>
           <p className="mt-4 text-sm text-muted-foreground">Conheça • Divulgue • Conecte • Cresça</p>
         </div>
