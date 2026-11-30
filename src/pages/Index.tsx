@@ -16,6 +16,9 @@ const dataEvento = new Date(`${EVENT_DATE}T12:00:00`).toLocaleDateString("pt-BR"
   year: "numeric",
 });
 
+// WhatsApp para consultar valores dos planos de divulgação (55 + DDD 42 + 9 8442-5037)
+const WHATSAPP_PLANOS = "5542984425037";
+
 // Links antigos (ex.: newtook.com.br/#planos) continuam funcionando
 const HASH_PARA_ROTA: Record<string, string> = {
   "#planos": "/ingressos",
@@ -72,13 +75,17 @@ const Index = () => {
                       ? "Empresa em foto/banner na parte de baixo do site + divulgação nas páginas @tvoculta e @centralnoticiaspr."
                       : "Tudo do Básico + vídeo pequeno no topo do site + destaque nas páginas @tvoculta e @centralnoticiaspr."}
                   </p>
-                  <p className="text-sm text-primary">
-                    {AD_PLANS[plan].valor === null
-                      ? "Valor e prazo sob consulta"
-                      : `${AD_PLANS[plan].valor?.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · ${AD_PLANS[plan].dias ?? "prazo a combinar"} dias`}
-                  </p>
+                  <p className="text-sm text-primary">Consultar valores</p>
                   <Button asChild className="mt-auto h-auto min-h-12 w-full whitespace-normal py-3">
-                    <Link to="/divulgue">Quero divulgar</Link>
+                    <a
+                      href={`https://wa.me/${WHATSAPP_PLANOS}?text=${encodeURIComponent(
+                        `Quero consultar o valor do plano ${AD_PLANS[plan].nome}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Quero divulgar
+                    </a>
                   </Button>
                 </article>
               ))}
