@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { MessageCircle, X, Search, ArrowRight } from "lucide-react";
 
 const TOPICOS = [
-  { rotulo: "Ver os planos", chaves: "planos preco valor comprar pagar ingresso", alvo: "#planos" },
-  { rotulo: "Palestrantes e convidados", chaves: "palestrantes convidados quem vai", alvo: "#palestrantes" },
-  { rotulo: "Divulgar minha empresa", chaves: "divulgar anunciar anuncio empresa marca", alvo: "#divulgue" },
-  { rotulo: "Quero ser palestrante", chaves: "palestrante palestrar falar", alvo: "#seja-palestrante" },
-  { rotulo: "Patrocinadores", chaves: "patrocinadores parceiros apoio", alvo: "#patrocinadores" },
-  { rotulo: "Perguntas frequentes", chaves: "duvidas perguntas faq certificado data quando", alvo: "#faq" },
+  { rotulo: "Ver os planos e ingressos", chaves: "planos preco valor comprar pagar ingresso", alvo: "/ingressos" },
+  { rotulo: "Palestrantes e convidados", chaves: "palestrantes convidados quem vai", alvo: "/ingressos" },
+  { rotulo: "Divulgar minha empresa", chaves: "divulgar anunciar anuncio empresa marca", alvo: "/divulgue" },
+  { rotulo: "Quero ser palestrante", chaves: "palestrante palestrar falar", alvo: "/speakers" },
+  { rotulo: "Patrocinadores", chaves: "patrocinadores parceiros apoio", alvo: "/divulgue" },
+  { rotulo: "Perguntas frequentes", chaves: "duvidas perguntas faq certificado data quando", alvo: "/ingressos" },
   { rotulo: "Notícias", chaves: "noticias banco master epstein", alvo: "/noticias" },
 ];
 
@@ -16,6 +17,7 @@ const limpar = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 export function FloatingAssistant() {
   const [aberto, setAberto] = useState(false);
   const [busca, setBusca] = useState("");
+  const navigate = useNavigate();
 
   const termo = limpar(busca);
   const lista = termo
@@ -24,11 +26,7 @@ export function FloatingAssistant() {
 
   const ir = (alvo: string) => {
     setAberto(false);
-    if (alvo.startsWith("#")) {
-      document.querySelector(alvo)?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.assign(alvo);
-    }
+    navigate(alvo);
   };
 
   return (
@@ -49,7 +47,7 @@ export function FloatingAssistant() {
           </div>
           <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto">
             {lista.map((t) => (
-              <li key={t.alvo}>
+              <li key={t.rotulo}>
                 <button
                   type="button"
                   onClick={() => ir(t.alvo)}
