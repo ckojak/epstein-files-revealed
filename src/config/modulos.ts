@@ -20,7 +20,7 @@ export const MODULOS: Modulo[] = [
     nome: "Acesso",
     resumo: "Participe do evento online e acompanhe as palestras ao vivo.",
     conteudo: ["Acesso ao evento online", "As duas palestras", "Chat de perguntas", "Certificado digital de participação"],
-    premierPassUrl: "",
+    premierPassUrl: "https://www.premierpass.com.br",
   },
   {
     numero: "02",
@@ -33,7 +33,7 @@ export const MODULOS: Modulo[] = [
       "Material digital de planejamento",
       "Um encontro coletivo de perguntas e respostas (data informada pela organização)",
     ],
-    premierPassUrl: "",
+    premierPassUrl: "https://www.premierpass.com.br",
   },
   {
     numero: "03",
@@ -46,6 +46,6 @@ export const MODULOS: Modulo[] = [
       "Prioridade para perguntas",
       "Grupo exclusivo de acompanhamento por 7 dias",
     ],
-    premierPassUrl: "",
+    premierPassUrl: "https://www.premierpass.com.br",
   },
 ];
