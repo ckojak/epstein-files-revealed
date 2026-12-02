@@ -39,6 +39,7 @@ export type Database = {
           video_checked: boolean
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           asset_path: string
@@ -95,6 +96,7 @@ export type Database = {
           preco: number
           produto_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           preco: number
@@ -110,17 +112,18 @@ export type Database = {
       news_cache: {
         Row: {
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -142,6 +145,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token_hash?: string | null
           ad_id?: string | null
@@ -194,6 +198,7 @@ export type Database = {
           user_agent: string | null
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           asset_path: string
@@ -241,6 +246,7 @@ export type Database = {
           status: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -273,6 +279,7 @@ export type Database = {
           mime: string
           size: number
         }
+        ComputedFields: never
         Insert: {
           asset_path: string
           consumed?: boolean
@@ -304,6 +311,7 @@ export type Database = {
           terms_version: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           email: string
@@ -340,6 +348,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -357,7 +366,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_event_admin: { Args: never; Returns: boolean }
+      is_event_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin"
