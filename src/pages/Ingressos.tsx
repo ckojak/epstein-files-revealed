@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/evento/SiteHeader";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, AtSign, Check, Clock3, Lightbulb, MessageCircle, Mic2, ShieldCheck, Ticket } from "lucide-react";
@@ -63,7 +64,8 @@ const Ingressos = () => {
 
   return (
     <div className="event-theme min-h-screen bg-background text-foreground">
-      <header className="border-b border-border px-5 py-5 md:px-8">
+      <SiteHeader />
+      <header className="border-b border-border/60 px-5 py-3 md:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
@@ -141,7 +143,7 @@ const Ingressos = () => {
             </div>
             <div className="grid gap-4 pt-8 sm:grid-cols-2 lg:grid-cols-3">
               {PALESTRANTES.map((palestrante) => (
-                <article key={palestrante.tema} className="min-w-0 rounded-lg border border-border bg-card p-6">
+                <article key={palestrante.tema} className="min-w-0 rounded-2xl border border-foreground/10 bg-card/70 p-6">
                   <Mic2 className="mb-5 h-7 w-7 text-primary" aria-hidden="true" />
                   <h3 className="event-heading break-words text-2xl">{palestrante.nome || "Convidado Especial"}</h3>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">{palestrante.descricao}</p>
@@ -153,7 +155,7 @@ const Ingressos = () => {
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {data?.speakers.map((speaker) => (
-                <article key={speaker.id} className="min-w-0 rounded-lg border border-border bg-card p-6">
+                <article key={speaker.id} className="min-w-0 rounded-2xl border border-foreground/10 bg-card/70 p-6">
                   {speaker.photo && (
                     <img src={speaker.photo} alt={speaker.nome} loading="lazy" className="mb-5 aspect-square w-full rounded-lg object-cover" />
                   )}

@@ -256,24 +256,46 @@
 
 /* Isolated event palette: existing news pages retain their tokens. */
 .event-theme {
-  --background: 216 50% 12%;
-  --foreground: 40 25% 95%;
-  --card: 216 43% 15%;
-  --card-foreground: 40 25% 95%;
-  --primary: 46 68% 47%;
-  --primary-foreground: 216 50% 12%;
-  --secondary: 216 38% 17%;
-  --secondary-foreground: 40 25% 95%;
-  --muted: 216 38% 17%;
-  --muted-foreground: 215 18% 73%;
-  --accent: 46 68% 47%;
-  --accent-foreground: 216 50% 12%;
-  --border: 216 25% 26%;
-  --ring: 46 68% 47%;
+  --background: 224 40% 6%;
+  --foreground: 210 40% 98%;
+  --card: 224 32% 10%;
+  --card-foreground: 210 40% 98%;
+  --popover: 224 32% 10%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217 100% 62%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 224 28% 14%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 224 28% 14%;
+  --muted-foreground: 220 14% 68%;
+  --accent: 224 28% 18%;
+  --accent-foreground: 210 40% 98%;
+  --border: 224 25% 20%;
+  --input: 224 25% 20%;
+  --ring: 217 100% 62%;
+  --brand-from: 217 100% 72%;
+  --brand-to: 270 95% 76%;
+  --whatsapp: 142 70% 49%;
+  --shadow-brand: 0 10px 30px -10px hsl(217 100% 62% / 0.55);
   font-family: 'Inter', system-ui, sans-serif;
   letter-spacing: 0;
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10rem, hsl(217 100% 62% / 0.14), transparent 70%),
+    linear-gradient(hsl(224 25% 20% / 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(224 25% 20% / 0.25) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  background-repeat: no-repeat, repeat, repeat;
+  background-attachment: scroll;
 }
-.event-heading { font-family: Georgia, 'Times New Roman', serif; }
+.event-heading { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+.text-gradient-brand {
+  background-image: linear-gradient(90deg, hsl(217 100% 72%), hsl(270 95% 76%));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.shadow-brand { box-shadow: var(--shadow-brand); }
+/* Consistent tap targets for shadcn buttons inside event pages. */
+.event-theme :is(button, a).inline-flex { min-height: 48px; border-radius: 0.75rem; }
+.event-theme :is(button, a).inline-flex:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   .event-theme *, .event-theme *::before, .event-theme *::after {
     animation: none !important;

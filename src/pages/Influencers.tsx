@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/evento/SiteHeader";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, Megaphone, MessageCircle, ShieldCheck, Users } from "lucide-react";
@@ -35,7 +36,8 @@ const Influencers = () => {
 
   return (
     <div className="event-theme min-h-screen bg-background text-foreground">
-      <header className="border-b border-border px-5 py-5 md:px-8">
+      <SiteHeader />
+      <header className="border-b border-border/60 px-5 py-3 md:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
@@ -66,7 +68,7 @@ const Influencers = () => {
             <p className="mb-3 text-xs font-semibold uppercase text-primary">Duas categorias</p>
             <h2 className="event-heading text-3xl md:text-4xl">Escolha como participar.</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
-              <article className="flex flex-col rounded-lg border border-border bg-card p-6 md:p-7">
+              <article className="flex flex-col rounded-2xl border border-foreground/10 bg-card/70 p-6 md:p-7">
                 <Users className="mb-5 h-7 w-7 text-primary" aria-hidden="true" />
                 <h3 className="text-xl font-semibold">Influenciadores cadastrados</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">Pessoas que divulgam seus trabalhos, redes sociais e portfólio.</p>
@@ -103,7 +105,7 @@ const Influencers = () => {
             <p className="mb-3 text-xs font-semibold uppercase text-primary">Como funciona</p>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               {passos.map(([titulo, texto], i) => (
-                <li key={titulo} className="rounded-lg border border-border bg-card p-6">
+                <li key={titulo} className="rounded-2xl border border-foreground/10 bg-card/70 p-6">
                   <span className="text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-2 text-lg font-semibold">{titulo}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{texto}</p>

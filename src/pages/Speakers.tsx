@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/evento/SiteHeader";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, AtSign, Check, MessageCircle, Mic2, ShieldCheck } from "lucide-react";
@@ -57,7 +58,8 @@ const Speakers = () => {
 
   return (
     <div className="event-theme min-h-screen bg-background text-foreground">
-      <header className="border-b border-border px-5 py-5 md:px-8">
+      <SiteHeader />
+      <header className="border-b border-border/60 px-5 py-3 md:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
@@ -88,7 +90,7 @@ const Speakers = () => {
             {speakers.length > 0 ? (
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {speakers.map((speaker) => (
-                  <article key={speaker.id} className="min-w-0 rounded-lg border border-border bg-card p-6">
+                  <article key={speaker.id} className="min-w-0 rounded-2xl border border-foreground/10 bg-card/70 p-6">
                     {speaker.photo && <img src={speaker.photo} alt={speaker.nome} loading="lazy" className="mb-5 aspect-square w-full rounded-lg object-cover" />}
                     <h3 className="event-heading break-words text-2xl">{speaker.nome}</h3>
                     <p className="mt-3 text-sm leading-6 text-muted-foreground">{speaker.bio}</p>
@@ -98,7 +100,7 @@ const Speakers = () => {
                 ))}
               </div>
             ) : (
-              <p className="mt-8 rounded-lg border border-border bg-card p-6 text-sm leading-7 text-muted-foreground">
+              <p className="mt-8 rounded-2xl border border-foreground/10 bg-card/70 p-6 text-sm leading-7 text-muted-foreground">
                 {isLoading ? "Carregando palestrantes…" : "Os primeiros perfis aprovados aparecem aqui. Quer estar entre eles? Faça seu cadastro gratuito."}
               </p>
             )}

@@ -23,3 +23,12 @@
 - Draft configuration, forms, terms page, event access page and event API exist but are not connected to public routes or deployed.
 - Existing create-preference and mercadopago-webhook files were restored to preserve current checkout until the new terms UI is connected.
 - Remaining: connect landing/routes, implement admin, update all news prices and terms checkboxes, deploy and test checkout/webhook/forms/access, complete missing settings. Blocked: workspace credits exhausted.
+
+# NEWTOOK 2026 visual + student area
+- [x] New palette, typography, hero, highlight cards with images, sticky header, WhatsApp bubble.
+- [x] Database: student_profiles (pending on signup) and course_progress with RLS.
+- [ ] /entrar page (login + signup, redirect to CUSTOM_DOMAIN/area-do-aluno).
+- [ ] /area-do-aluno protected page with courses and progress.
+- [ ] Admin "Alunos" tab + event-api student_profiles list/save + Resend approval email.
+- [ ] Course content for remaining catalog slugs; add to PRONTOS.
+- [ ] Verify build and pages. Blocked: workspace credits exhausted.

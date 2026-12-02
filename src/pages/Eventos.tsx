@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/evento/SiteHeader";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, Check, MessageCircle, Monitor, ShieldCheck } from "lucide-react";
@@ -56,7 +57,8 @@ const Eventos = () => {
 
   return (
     <div className="event-theme min-h-screen bg-background text-foreground">
-      <header className="border-b border-border px-5 py-5 md:px-8">
+      <SiteHeader />
+      <header className="border-b border-border/60 px-5 py-3 md:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
@@ -102,7 +104,7 @@ const Eventos = () => {
             <h2 className="event-heading text-3xl md:text-4xl">Tipos de evento</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {TIPOS.map((tipo) => (
-                <li key={tipo} className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 text-sm"><Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{tipo}</li>
+                <li key={tipo} className="flex items-center gap-3 rounded-2xl border border-foreground/10 bg-card/70 px-5 py-4 text-sm"><Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{tipo}</li>
               ))}
             </ul>
           </div>

@@ -109,6 +109,28 @@ export type Database = {
         }
         Relationships: []
       }
+      course_progress: {
+        Row: {
+          aula_id: string
+          created_at: string
+          curso_slug: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          aula_id: string
+          created_at?: string
+          curso_slug: string
+          user_id: string
+        }
+        Update: {
+          aula_id?: string
+          created_at?: string
+          curso_slug?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       news_cache: {
         Row: {
           id: string
@@ -269,6 +291,31 @@ export type Database = {
         }
         Relationships: []
       }
+      student_profiles: {
+        Row: {
+          created_at: string
+          email: string
+          nome: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email?: string
+          nome?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          nome?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       submission_uploads: {
         Row: {
           asset_path: string
@@ -366,6 +413,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      is_approved_student: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_event_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {

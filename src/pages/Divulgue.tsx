@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/evento/SiteHeader";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Megaphone } from "lucide-react";
@@ -19,7 +20,8 @@ const Divulgue = () => {
 
   return (
     <div className="event-theme min-h-screen bg-background text-foreground">
-      <header className="border-b border-border px-5 py-5 md:px-8">
+      <SiteHeader />
+      <header className="border-b border-border/60 px-5 py-3 md:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>

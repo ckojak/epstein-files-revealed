@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BriefcaseBusiness, Image, Monitor, Ticket, Video } from "lucide-react";
+import { Image, Ticket, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/evento/Countdown";
 import { DestaquesPlataforma } from "@/components/evento/DestaquesPlataforma";
-import { FloatingAssistant } from "@/components/evento/FloatingAssistant";
+import { SiteHeader } from "@/components/evento/SiteHeader";
 import { NewtookHero } from "@/components/evento/NewtookHero";
 import { PublishedAds, SponsorsSection } from "@/components/evento/PromotionSections";
 import { AD_PLANS, EVENT_DATE } from "@/config/site";
@@ -41,20 +41,7 @@ const Index = () => {
 
   return (
     <div className="event-theme min-h-screen bg-background text-foreground">
-      <header className="border-b border-border px-5 py-5 md:px-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <BriefcaseBusiness className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
-            <span className="text-xs font-semibold leading-relaxed sm:text-sm">
-              Network Gestões<br className="sm:hidden" /> e Negócios
-            </span>
-          </div>
-          <span className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Monitor className="h-4 w-4" aria-hidden="true" />
-            Evento online
-          </span>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <PublishedAds items={data?.ads ?? []} position="hero" />
@@ -67,7 +54,7 @@ const Index = () => {
             <h2 className="event-heading text-3xl md:text-4xl">Planos de divulgação</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {(["basico", "premium"] as const).map((plan) => (
-                <article key={plan} className="flex flex-col gap-4 rounded-lg border border-border bg-card p-6">
+                <article key={plan} className="flex flex-col gap-4 rounded-2xl border border-foreground/10 bg-card/70 p-6">
                   {plan === "basico" ? <Image className="text-primary" /> : <Video className="text-primary" />}
                   <h3 className="text-xl font-semibold">{AD_PLANS[plan].nome.toUpperCase()}</h3>
                   <p className="text-sm leading-7 text-muted-foreground">
@@ -96,7 +83,7 @@ const Index = () => {
         <SponsorsSection items={data?.sponsors ?? []} />
 
         <section className="border-t border-border px-5 py-10 md:px-8">
-          <div className="mx-auto max-w-6xl rounded-xl border border-border bg-card p-6 md:p-8">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-foreground/10 bg-card/70 p-6 md:p-8">
             <p className="text-xs font-semibold uppercase text-primary">Próximo evento · {dataEvento}</p>
             <h2 className="event-heading mt-3 text-3xl md:text-4xl">Mente de Empreendedor</h2>
             <p className="mt-2 text-lg font-medium text-primary">Do Funcionário ao Empresário</p>
@@ -113,7 +100,6 @@ const Index = () => {
         <PublishedAds items={data?.ads ?? []} position="footer" />
       </main>
 
-      <FloatingAssistant />
       <div className="px-5 py-5 text-center text-sm">
         <Link to="/termos" className="text-primary underline">Termos de Serviço</Link>
       </div>
