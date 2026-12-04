@@ -22,12 +22,14 @@ const blocos = [
 const publico = ["Trabalhadores", "Profissionais autônomos", "Pessoas desempregadas", "Pequenos empreendedores", "Quem deseja iniciar um negócio"];
 const perguntas = [
   ["Quando será o evento?", "O evento será em 20 de dezembro de 2026. Horário e plataforma serão divulgados no canal do WhatsApp."],
-  ["Como faço para comprar?", "Escolha seu módulo e clique em “Quero adquirir o meu”. A compra é feita no site da PremierPass. Leia os Termos de Serviço antes de comprar."],
+  // TODO: Ao colar os links da PremierPass, restaurar: "Escolha seu módulo e clique em “Quero adquirir o meu”. A compra é feita no site da PremierPass. Leia os Termos de Serviço antes de comprar."
+  ["Como faço para comprar?", "Ingressos em breve. Os links de compra de cada módulo na PremierPass serão disponibilizados aqui. Acompanhe os avisos no canal do WhatsApp e leia os Termos de Serviço antes de comprar."],
   ["Recebo certificado?", "O Módulo 1 inclui certificado digital de participação no evento."],
   ["A mentoria é individual?", "Não, é coletiva."],
   ["Tem garantia de resultado?", "Não. O evento oferece conhecimento e orientação; os resultados dependem de cada pessoa."],
 ];
-const avisoGrupo = "Vendas abertas. Escolha seu módulo para participar da live privada e acompanhe os avisos no canal do WhatsApp.";
+// TODO: Ao colar os links da PremierPass, restaurar: "Vendas abertas. Escolha seu módulo para participar da live privada e acompanhe os avisos no canal do WhatsApp."
+const avisoGrupo = "Ingressos em breve. Escolha seu módulo para participar da live privada e acompanhe os avisos no canal do WhatsApp.";
 
 const dataEvento = new Date(`${EVENT_DATE}T12:00:00`).toLocaleDateString("pt-BR", {
   day: "2-digit",

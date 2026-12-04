@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import Noticias from "./pages/Noticias";
 import SecretDashboard from "./pages/SecretDashboard";
@@ -36,6 +36,7 @@ const App = () => (
           <Route path="/divulgue" element={<Divulgue />} />
           <Route path="/noticias" element={<Noticias />} />
           <Route path="/influencers" element={<Influencers />} />
+          <Route path="/influenciadores" element={<Navigate to="/influencers" replace />} />
           <Route path="/speakers" element={<Speakers />} />
           <Route path="/eventos" element={<Eventos />} />
           <Route path="/cursos" element={<Cursos />} />

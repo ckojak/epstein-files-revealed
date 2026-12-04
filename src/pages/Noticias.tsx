@@ -1,45 +1,16 @@
 import { useNewsCheckout } from "@/hooks/useNewsCheckout";
 import { TermsCheckbox } from "@/components/evento/TermsCheckbox";
-import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
-} from "@/components/ui/dialog";
-import {
-  LockOpen, Eye, MessageCircle, Clock, Lock, Star, Loader2, QrCode, CheckCheck,
+  LockOpen, Eye, MessageCircle, Clock, Lock, Loader2,
   Radio, ExternalLink, Instagram, ArrowRight, Newspaper, Globe, ShieldAlert, Users, Gavel,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
 import { useTopNews, formatViews, formatDateBR, type TopNewsItem } from "@/hooks/useTopNews";
 
 // --- Small UI helpers -------------------------------------------------------
-
-const LiveVisitorCounter = () => {
-  const [visitors, setVisitors] = useState(0);
-  useEffect(() => {
-    const h = new Date().getHours();
-    setVisitors(h >= 8 && h <= 23 ? 127 + Math.floor(Math.random() * 89) : 42 + Math.floor(Math.random() * 35));
-    const i = setInterval(() => {
-      setVisitors((p) => Math.max(30, p + (Math.random() > 0.5 ? Math.floor(Math.random() * 3) + 1 : -(Math.floor(Math.random() * 2)))));
-    }, 4000);
-    return () => clearInterval(i);
-  }, []);
-  return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-terminal/10 border border-terminal/30">
-      <span className="relative flex h-2 w-2">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-terminal opacity-75" />
-        <span className="relative inline-flex rounded-full h-2 w-2 bg-terminal" />
-      </span>
-      <span className="text-[11px] md:text-xs font-mono text-terminal font-bold">
-        {visitors} lendo agora
-      </span>
-    </div>
-  );
-};
 
 const WhatsAppButton = () => (
   <a
@@ -114,18 +85,6 @@ const LockedNewsCard = ({ item, onUnlock }: { item: TopNewsItem; onUnlock: () =>
       </span>
       <span className="text-[9px] font-mono text-alert/70 uppercase">Exclusivo assinante</span>
     </div>
-  </Card>
-);
-
-// --- Testimonial -----------------------------------------------------------
-
-const TestimonialCard = ({ text, name }: { text: string; name: string }) => (
-  <Card className="border-border bg-card p-4">
-    <div className="flex gap-1 mb-2">
-      {[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-warning text-warning" />)}
-    </div>
-    <p className="text-sm text-muted-foreground italic mb-2">"{text}"</p>
-    <p className="text-xs text-foreground font-mono">— {name}</p>
   </Card>
 );
 
@@ -222,7 +181,6 @@ const Index = () => {
       <section className="py-10 md:py-14 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <LiveVisitorCounter />
             <h1 className="text-3xl md:text-5xl font-black leading-[1.05] mt-4 mb-4 text-foreground tracking-tight">
               As notícias que a mídia<br className="hidden md:block" />{" "}
               <span className="text-alert">não te mostra</span>.
@@ -349,29 +307,6 @@ const Index = () => {
               <LockOpen className="w-5 h-5 mr-2" />
               DESBLOQUEAR TUDO — R$ 5,00
             </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Depoimentos */}
-      <section className="py-12 md:py-16 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <h3 className="text-lg md:text-xl font-bold text-foreground text-center mb-6">
-            O que dizem os assinantes
-          </h3>
-          <div className="grid md:grid-cols-3 gap-4">
-            <TestimonialCard
-              text="Sigo a TV Oculta no Insta há meses. Ter tudo organizado no site com link pra cada fonte é outro nível."
-              name="Rafael M."
-            />
-            <TestimonialCard
-              text="Melhor R$ 5,00 que gastei. Notícias de fora que a TV brasileira nunca cobre."
-              name="Camila S."
-            />
-            <TestimonialCard
-              text="O dossiê Epstein sozinho já valeu o preço. E ainda ganhei as 40 do mês."
-              name="Diego L."
-            />
           </div>
         </div>
       </section>

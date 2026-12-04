@@ -1,5 +1,4 @@
 import { Link, NavLink } from "react-router-dom";
-import { LogIn } from "lucide-react";
 import { FloatingAssistant } from "@/components/evento/FloatingAssistant";
 
 const LINKS = [
@@ -17,7 +16,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:px-8">
           <Link to="/" className="text-lg font-extrabold tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
-            NEW<span className="text-gradient-brand">TOOK</span>
+            TV <span className="text-gradient-brand">OCULTA</span>
           </Link>
           <nav aria-label="Principal" className="ml-4 hidden flex-1 items-center gap-1 lg:flex">
             {LINKS.map((l) => (
@@ -26,9 +25,6 @@ export function SiteHeader() {
               </NavLink>
             ))}
           </nav>
-          <Link to="/entrar" className="ml-auto inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/60 px-4 text-sm font-semibold transition-colors hover:border-primary/60 hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
-            <LogIn className="h-4 w-4" aria-hidden="true" />Entrar
-          </Link>
         </div>
         <nav aria-label="Atalhos" className="flex gap-2 overflow-x-auto px-5 pb-3 lg:hidden">
           {LINKS.map((l) => (

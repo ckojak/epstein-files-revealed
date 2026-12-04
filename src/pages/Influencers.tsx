@@ -102,6 +102,17 @@ const Influencers = () => {
 
         <section className="border-y border-border bg-secondary/40 px-5 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-6xl">
+            <h2 className="event-heading text-3xl md:text-4xl">Divulgue seu perfil na TV Oculta</h2>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">Divulgue seu perfil de influenciador na nossa página e no site.</p>
+            <p className="mt-5 text-xl font-semibold">Valores a combinar</p>
+            <Button asChild className="mt-7 h-auto min-h-12 whitespace-normal py-3">
+              <a href={`https://wa.me/5521979934676?text=${encodeURIComponent("Quero divulgar meu perfil na TV Oculta.")}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero divulgar meu perfil</a>
+            </Button>
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-secondary/40 px-5 py-12 md:px-8 md:py-16">
+          <div className="mx-auto max-w-6xl">
             <p className="mb-3 text-xs font-semibold uppercase text-primary">Como funciona</p>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               {passos.map(([titulo, texto], i) => (
