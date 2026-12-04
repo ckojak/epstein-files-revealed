@@ -14,7 +14,7 @@ const cadastrados = [
 ];
 
 const embaixadores = [
-  "Representam a Newtook perante empresas e público",
+  "Representam a TV Oculta perante empresas e público",
   "Captam empresas interessadas em divulgar",
   "Divulgam eventos da plataforma",
 ];
@@ -28,7 +28,7 @@ const passos = [
 const Influencers = () => {
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Newtook Influencers";
+    document.title = "TV Oculta Influencers";
     return () => {
       document.title = anterior;
     };
@@ -42,7 +42,7 @@ const Influencers = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><Megaphone className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><Megaphone className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
@@ -50,14 +50,14 @@ const Influencers = () => {
         <section className="border-b border-border px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="mb-4 text-xs font-semibold uppercase text-primary">Negócios · Influência · Conhecimento</p>
-            <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">Newtook Influencers</h1>
+            <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">TV Oculta Influencers</h1>
             <p className="mt-5 max-w-xl text-xl font-medium text-primary sm:text-2xl">Transforme sua influência em oportunidades e negócios.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild className="h-auto min-h-12 py-3">
-                <a href={wa("Quero me cadastrar como influenciador na Newtook.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero me cadastrar</a>
+                <a href={wa("Quero me cadastrar como influenciador na TV Oculta.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero me cadastrar</a>
               </Button>
               <Button asChild variant="outline" className="h-auto min-h-12 py-3">
-                <a href={wa("Quero ser Embaixador Newtook.")} target="_blank" rel="noopener noreferrer"><Users className="h-4 w-4" aria-hidden="true" />Quero ser Embaixador</a>
+                <a href={wa("Quero ser Embaixador TV Oculta.")} target="_blank" rel="noopener noreferrer"><Users className="h-4 w-4" aria-hidden="true" />Quero ser Embaixador</a>
               </Button>
             </div>
           </div>
@@ -76,14 +76,14 @@ const Influencers = () => {
                 <ul className="mt-5 space-y-3">{cadastrados.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
                 <div className="mt-auto pt-7">
                   <Button asChild className="h-auto min-h-12 w-full whitespace-normal py-3">
-                    <a href={wa("Quero me cadastrar como influenciador na Newtook.")} target="_blank" rel="noopener noreferrer">Cadastrar pelo WhatsApp</a>
+                    <a href={wa("Quero me cadastrar como influenciador na TV Oculta.")} target="_blank" rel="noopener noreferrer">Cadastrar pelo WhatsApp</a>
                   </Button>
                 </div>
               </article>
 
               <article className="flex flex-col rounded-lg border border-primary/60 bg-card p-6 md:p-7">
                 <Megaphone className="mb-5 h-7 w-7 text-primary" aria-hidden="true" />
-                <h3 className="text-xl font-semibold">Embaixadores Newtook</h3>
+                <h3 className="text-xl font-semibold">Embaixadores TV Oculta</h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">Pessoas selecionadas para representar a plataforma, captar empresas e divulgar eventos.</p>
                 <div className="mt-5 space-y-2 border-b border-border pb-5">
                   <p className="text-sm"><span className="text-2xl font-semibold">20%</span> por contrato de publicidade fechado e efetivamente pago</p>
@@ -92,7 +92,7 @@ const Influencers = () => {
                 <ul className="mt-5 space-y-3">{embaixadores.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />{item}</li>)}</ul>
                 <div className="mt-auto pt-7">
                   <Button asChild variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3">
-                    <a href={wa("Quero ser Embaixador Newtook.")} target="_blank" rel="noopener noreferrer">Quero ser Embaixador</a>
+                    <a href={wa("Quero ser Embaixador TV Oculta.")} target="_blank" rel="noopener noreferrer">Quero ser Embaixador</a>
                   </Button>
                 </div>
               </article>

@@ -71,7 +71,7 @@ export function DestaquesPlataforma() {
 
         <div className="mt-8 max-w-xl rounded-2xl border border-foreground/10 bg-card/70 p-8">
           <p className="text-xl font-semibold">Quer divulgar seu negócio?</p>
-          <p className="mt-2 text-sm leading-7 text-muted-foreground">Cadastre sua empresa na NEWTOOK e apresente sua marca para novos públicos.</p>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">Cadastre sua empresa na TV OCULTA e apresente sua marca para novos públicos.</p>
           <Button asChild variant="outline" className="mt-5 h-auto min-h-12 py-3"><Link to="/divulgue">Quero anunciar</Link></Button>
         </div>
       </div>

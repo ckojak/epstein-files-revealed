@@ -49,7 +49,7 @@ const FORMATOS = [
 const Eventos = () => {
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Newtook Eventos";
+    document.title = "TV Oculta Eventos";
     return () => {
       document.title = anterior;
     };
@@ -63,7 +63,7 @@ const Eventos = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><Calendar className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><Calendar className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
@@ -71,11 +71,11 @@ const Eventos = () => {
         <section className="border-b border-border px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="mb-4 text-xs font-semibold uppercase text-primary">Palestras, congressos e workshops</p>
-            <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">Newtook Eventos</h1>
+            <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">TV Oculta Eventos</h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-foreground/85">Descubra eventos de negócios e conhecimento, ou divulgue o seu.</p>
             <div className="mt-8 max-w-sm">
               <Button asChild className="h-auto min-h-12 w-full whitespace-normal py-3">
-                <a href={wa("Quero divulgar meu evento na Newtook Eventos.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero divulgar meu evento</a>
+                <a href={wa("Quero divulgar meu evento na TV Oculta Eventos.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero divulgar meu evento</a>
               </Button>
             </div>
           </div>
@@ -128,7 +128,7 @@ const Eventos = () => {
                   </ul>
                   <div className="mt-auto pt-7">
                     <Button asChild variant={formato.ativo ? "default" : "outline"} className="h-auto min-h-12 w-full whitespace-normal py-3">
-                      <a href={wa(formato.ativo ? "Quero cadastrar meu evento na Newtook (divulgação básica)." : `Quero ser avisado quando o formato ${formato.nome} estiver disponível.`)} target="_blank" rel="noopener noreferrer">{formato.ativo ? "Cadastrar pelo WhatsApp" : "Quero ser avisado"}</a>
+                      <a href={wa(formato.ativo ? "Quero cadastrar meu evento na TV Oculta (divulgação básica)." : `Quero ser avisado quando o formato ${formato.nome} estiver disponível.`)} target="_blank" rel="noopener noreferrer">{formato.ativo ? "Cadastrar pelo WhatsApp" : "Quero ser avisado"}</a>
                     </Button>
                   </div>
                 </article>

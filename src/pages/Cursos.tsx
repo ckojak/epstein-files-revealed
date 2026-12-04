@@ -22,7 +22,7 @@ const Cursos = () => {
 
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Cursos e Mentorias | Newtook";
+    document.title = "Cursos e Mentorias | TV Oculta";
     return () => {
       document.title = anterior;
     };
@@ -36,7 +36,7 @@ const Cursos = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><GraduationCap className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><GraduationCap className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
@@ -92,7 +92,7 @@ const Cursos = () => {
                     </details>
                     <div className="mt-auto pt-6">
                       <Button asChild variant={pronto ? "default" : "outline"} className="h-auto min-h-12 w-full whitespace-normal py-3">
-                        <a href={wa(pronto ? `Quero o curso "${curso.titulo}" da Newtook.` : `Quero ser avisado quando o curso "${curso.titulo}" estiver disponível.`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />{pronto ? "Quero este curso" : "Quero ser avisado"}</a>
+                        <a href={wa(pronto ? `Quero o curso "${curso.titulo}" da TV Oculta.` : `Quero ser avisado quando o curso "${curso.titulo}" estiver disponível.`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />{pronto ? "Quero este curso" : "Quero ser avisado"}</a>
                       </Button>
                     </div>
                   </article>

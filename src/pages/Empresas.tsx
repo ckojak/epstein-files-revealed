@@ -22,7 +22,7 @@ const Empresas = () => {
 
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Empresas em destaque | Newtook";
+    document.title = "Empresas em destaque | TV Oculta";
     return () => {
       document.title = anterior;
     };
@@ -36,7 +36,7 @@ const Empresas = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><Building2 className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><Building2 className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
@@ -44,10 +44,10 @@ const Empresas = () => {
         <section className="border-b border-border px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-6xl">
             <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">Empresas em destaque</h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-foreground/85">Marcas e serviços anunciados na Newtook. Sua empresa também pode estar aqui.</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-foreground/85">Marcas e serviços anunciados na TV Oculta. Sua empresa também pode estar aqui.</p>
             <div className="mt-8 max-w-sm">
               <Button asChild className="h-auto min-h-12 w-full whitespace-normal py-3">
-                <a href={contactUrl("Quero divulgar minha empresa na Newtook.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero divulgar minha empresa</a>
+                <a href={contactUrl("Quero divulgar minha empresa na TV Oculta.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero divulgar minha empresa</a>
               </Button>
             </div>
           </div>

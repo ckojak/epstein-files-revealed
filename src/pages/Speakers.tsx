@@ -50,7 +50,7 @@ const Speakers = () => {
 
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Newtook Speakers";
+    document.title = "TV Oculta Speakers";
     return () => {
       document.title = anterior;
     };
@@ -64,7 +64,7 @@ const Speakers = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><Mic2 className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><Mic2 className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
@@ -72,12 +72,12 @@ const Speakers = () => {
         <section className="border-b border-border px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="mb-4 text-xs font-semibold uppercase text-primary">Vitrine de palestrantes</p>
-            <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">Newtook Speakers</h1>
+            <h1 className="event-heading text-4xl leading-tight sm:text-5xl lg:text-6xl">TV Oculta Speakers</h1>
             <p className="mt-5 max-w-xl text-xl font-medium text-primary sm:text-2xl">Seu conhecimento merece alcançar novos públicos.</p>
             <div className="mt-8 flex max-w-md flex-col gap-3">
               <ApplicationForm kind="speaker" label="Quero ser palestrante" />
               <Button asChild variant="ghost" className="h-auto min-h-12 whitespace-normal py-3">
-                <a href={wa("Quero contratar um palestrante da Newtook.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero contratar um palestrante</a>
+                <a href={wa("Quero contratar um palestrante da TV Oculta.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />Quero contratar um palestrante</a>
               </Button>
             </div>
           </div>
@@ -135,7 +135,7 @@ const Speakers = () => {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-xs leading-6 text-muted-foreground">Divulgação dos seus próprios eventos: em breve, na área Newtook Eventos.</p>
+            <p className="mt-6 text-xs leading-6 text-muted-foreground">Divulgação dos seus próprios eventos: em breve, na área TV Oculta Eventos.</p>
           </div>
         </section>
 

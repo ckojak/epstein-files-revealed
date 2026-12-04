@@ -41,7 +41,7 @@ export function PromotionSections(){
         <article className="mt-4 flex max-w-2xl flex-col gap-5 rounded-lg border border-border bg-card p-6 md:p-8">
           <Megaphone className="text-primary"/>
           <p className="text-sm leading-7 text-muted-foreground">Prefere falar com a equipe? Envie uma mensagem e receba a proposta ideal para o seu negócio.</p>
-          <Button asChild variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3 sm:w-auto"><a href={contactUrl('Quero divulgar minha empresa na Newtook.')} target="_blank" rel="noopener noreferrer"><MessageCircle/>Enviar mensagem</a></Button>
+          <Button asChild variant="outline" className="h-auto min-h-12 w-full whitespace-normal py-3 sm:w-auto"><a href={contactUrl('Quero divulgar minha empresa na TV Oculta.')} target="_blank" rel="noopener noreferrer"><MessageCircle/>Enviar mensagem</a></Button>
         </article>
         <p className="mt-5 text-xs leading-6 text-muted-foreground">A exibição depende de pagamento aprovado, aprovação manual e prazo contratado. Não há garantia de alcance, vendas ou resultado.</p>
       </div>

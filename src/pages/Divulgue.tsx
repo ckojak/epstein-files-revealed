@@ -12,7 +12,7 @@ const Divulgue = () => {
 
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Divulgue com a Newtook";
+    document.title = "Divulgue com a TV Oculta";
     return () => {
       document.title = anterior;
     };
@@ -26,7 +26,7 @@ const Divulgue = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><Megaphone className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><Megaphone className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
@@ -36,7 +36,7 @@ const Divulgue = () => {
         <section className="px-5 pb-2 pt-12 md:px-8 md:pt-16">
           <div className="mx-auto max-w-6xl">
             <p className="mb-3 text-xs font-semibold uppercase text-primary">Mídia &amp; Negócios</p>
-            <h1 className="event-heading text-4xl leading-tight sm:text-5xl">Divulgue com a Newtook</h1>
+            <h1 className="event-heading text-4xl leading-tight sm:text-5xl">Divulgue com a TV Oculta</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
               Anúncios, patrocínio e participação como palestrante, tudo em um só lugar.
             </p>

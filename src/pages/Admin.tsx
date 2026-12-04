@@ -128,7 +128,7 @@ export default function Admin() {
     setBusy(true);
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: 'https://www.newtook.com.br/admin' },
+      options: { emailRedirectTo: 'https://www.tvoculta.online/admin' },
     });
     setMessage(
       error

@@ -19,7 +19,7 @@ const dataEvento = new Date(`${EVENT_DATE}T12:00:00`).toLocaleDateString("pt-BR"
 // WhatsApp para consultar valores dos planos de divulgação (55 + DDD 42 + 9 8442-5037)
 const WHATSAPP_PLANOS = "5542984425037";
 
-// Links antigos (ex.: newtook.com.br/#planos) continuam funcionando
+// Links antigos (ex.: tvoculta.online/#planos) continuam funcionando
 const HASH_PARA_ROTA: Record<string, string> = {
   "#planos": "/ingressos",
   "#modulos": "/ingressos",

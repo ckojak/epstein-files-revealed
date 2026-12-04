@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { AD_CONTACT_URL } from "@/config/site";
 
-const LINK = `${AD_CONTACT_URL}${encodeURIComponent("Oi! Vim pelo site da Newtook e quero saber mais.")}`;
+const LINK = `${AD_CONTACT_URL}${encodeURIComponent("Oi! Vim pelo site da TV Oculta e quero saber mais.")}`;
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (

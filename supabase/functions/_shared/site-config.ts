@@ -8,12 +8,10 @@ export const AD_PLANS = {
   basico: { nome: 'Básico', valor: 29.9  as number | null, dias: 30 as number | null },
   premium: { nome: 'Premium', valor: 39.9 as number | null, dias: 30 as number | null },
 };
-export const CUSTOM_DOMAIN: string = 'https://www.newtook.com.br';
+export const CUSTOM_DOMAIN: string = 'https://www.tvoculta.online';
 export const ALLOWED_ORIGINS: string[] = [
-  ...(CUSTOM_DOMAIN ? [CUSTOM_DOMAIN.replace(/\/$/, '')] : []),
-  'https://newtook.com.br',
-  'https://mente-empreendedora-vip.lovable.app',
-  'https://id-preview--337ab29e-8dd1-4fe8-99d1-54f51569f7cc.lovable.app',
+  CUSTOM_DOMAIN.replace(/\/$/, ''),
+  'https://tvoculta.online',
 ];
 export const SKILLLINK_URL: string = ''; // TODO: URL oficial dos cursos contratados da SkillLink.
 export const ACCESS_VIDEOS: string[] = ['', '']; // TODO: URLs HTTPS de dois vídeos de 1 minuto.

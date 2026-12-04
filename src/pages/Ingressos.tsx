@@ -56,7 +56,7 @@ const Ingressos = () => {
 
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Newtook Ingressos";
+    document.title = "TV Oculta Ingressos";
     return () => {
       document.title = anterior;
     };
@@ -70,7 +70,7 @@ const Ingressos = () => {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Voltar ao início</Link>
           </Button>
-          <span className="flex items-center gap-2 text-xs font-semibold"><Ticket className="h-4 w-4 text-primary" aria-hidden="true" />Newtook</span>
+          <span className="flex items-center gap-2 text-xs font-semibold"><Ticket className="h-4 w-4 text-primary" aria-hidden="true" />TV Oculta</span>
         </div>
       </header>
 
