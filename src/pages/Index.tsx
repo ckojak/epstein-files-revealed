@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Image, Ticket, Video } from "lucide-react";
+import { ArrowRight, Image, Newspaper, Radio, Ticket, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/evento/Countdown";
 import { DestaquesPlataforma } from "@/components/evento/DestaquesPlataforma";
 import { SiteHeader } from "@/components/evento/SiteHeader";
 import { NewtookHero } from "@/components/evento/NewtookHero";
 import { PublishedAds, SponsorsSection } from "@/components/evento/PromotionSections";
-import { AD_PLANS, EVENT_DATE } from "@/config/site";
+import { AD_PLANS, EVENT_DATE, NEWS_PRICE } from "@/config/site";
 import { useEventPublic } from "@/hooks/useEventPublic";
 
 const dataEvento = new Date(`${EVENT_DATE}T12:00:00`).toLocaleDateString("pt-BR", {
@@ -44,6 +44,31 @@ const Index = () => {
       <SiteHeader />
 
       <main>
+        <Button asChild className="h-auto min-h-20 w-full rounded-none px-5 py-5 text-left md:px-8">
+          <Link to="/noticias" className="flex flex-wrap items-center justify-center gap-3">
+            <Radio className="h-7 w-7 shrink-0" aria-hidden="true" />
+            <span className="text-xl font-extrabold sm:text-3xl">NOTÍCIAS QUENTES AO VIVO</span>
+            <ArrowRight className="h-6 w-6 shrink-0" aria-hidden="true" />
+          </Link>
+        </Button>
+        <section aria-labelledby="noticias-top-40" className="border-b border-border px-5 py-8 md:px-8 md:py-10">
+          <div className="mx-auto max-w-6xl">
+            <article className="flex flex-col gap-6 rounded-lg border-2 border-primary bg-card p-6 shadow-glow-green md:flex-row md:items-center md:justify-between md:p-8">
+              <div className="min-w-0">
+                <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Newspaper className="h-5 w-5" aria-hidden="true" />Notícias exclusivas</p>
+                <h2 id="noticias-top-40" className="event-heading text-3xl md:text-4xl">Notícias Top 40</h2>
+                <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">As 40 notícias mais quentes reunidas em um só lugar. Acompanhe os destaques do Brasil e do mundo com acesso ao conteúdo completo.</p>
+              </div>
+              <div className="shrink-0 md:max-w-xs">
+                <p className="text-4xl font-extrabold text-warning">{NEWS_PRICE.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+                <p className="mb-4 mt-2 text-sm text-muted-foreground">Pagamento único via PIX</p>
+                <Button asChild className="h-auto min-h-12 w-full whitespace-normal py-3">
+                  <a href="/noticias#checkout">Comprar acesso às notícias<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                </Button>
+              </div>
+            </article>
+          </div>
+        </section>
         <PublishedAds items={data?.ads ?? []} position="hero" />
         <NewtookHero />
         <DestaquesPlataforma />

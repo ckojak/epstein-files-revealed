@@ -121,6 +121,32 @@ M1 Primeiros contatos: Cumprimentos e apresentação; Alfabeto e números; Verbo
 M2 Rotina: Present simple; Rotina diária; Horas e dias; Comidas e pedidos
 M3 Cidade e viagem: There is e there are; Direções; Preposições de lugar; Aeroporto e hotel
 M4 Passado e futuro: Past simple; Futuro com going to; Can e could; Prática de conversação
+## energia-solar | Energia Solar | Tecnologia | Iniciante ao intermediário | 24h | Fundamentos de energia solar fotovoltaica, dimensionamento, instalação de painéis e inversores, sistemas híbridos e off-grid, manutenção e monitoramento. Carga horária estimada.
+M1 Fundamentos fotovoltaicos: Radiação solar e efeito fotovoltaico; Componentes e tipos de sistemas; Leitura de consumo e conta de energia
+M2 Dimensionamento de sistemas: Levantamento de cargas e demanda; Orientação, inclinação e sombreamento; Dimensionamento de módulos e inversores; Estimativa de geração e perdas
+M3 Instalação de painéis e inversores: Planejamento e segurança no trabalho; Estruturas e fixação dos painéis; Cabos, conectores e proteções CC e CA; Instalação do inversor e comissionamento
+M4 Sistemas híbridos e off-grid: Diferenças entre on-grid, híbrido e off-grid; Dimensionamento de baterias e autonomia; Controladores de carga e integração com inversores
+M5 Manutenção e monitoramento: Inspeção e limpeza segura; Monitoramento de geração e alertas; Diagnóstico de perdas e plano de manutenção
+## eletricista | Eletricista | Tecnologia | Iniciante | 32h | Fundamentos de elétrica residencial, instalações, quadros de distribuição, leitura de projetos e normas técnicas com foco em segurança. Carga horária estimada; atividades práticas exigem supervisão qualificada.
+M1 Fundamentos de elétrica residencial: Tensão, corrente, resistência e potência; Circuitos e lei de Ohm; Corrente alternada e alimentação residencial; Instrumentos de medição e uso seguro
+M2 Planejamento da instalação: Levantamento de pontos e cargas; Divisão de circuitos; Dimensionamento de condutores; Eletrodutos, caixas e conexões
+M3 Quadros de distribuição: Organização e identificação dos circuitos; Disjuntores e coordenação das proteções; DR e DPS; Aterramento e equipotencialização
+M4 Leitura de projetos elétricos: Símbolos e diagramas; Planta de pontos e circuitos; Diagrama unifilar e quadro de cargas
+M5 Normas técnicas e segurança: Aplicação da ABNT NBR 5410 e da NR-10; Desenergização e impedimento de reenergização; EPIs, EPCs e limites de atuação
+M6 Verificação e manutenção: Inspeção antes da energização; Testes e registros da instalação; Diagnóstico seguro de falhas residenciais
+## nr-10 | NR-10 | Tecnologia | Formação básica em segurança | 40h | Segurança em instalações e serviços com eletricidade: riscos, EPIs, EPCs e procedimentos de trabalho seguro. Carga horária estimada de 40 horas; certificação depende dos requisitos da NR-10, instrutores habilitados e avaliação, não apenas de estudar o material. Curso livre sem reconhecimento do MEC.
+M1 Segurança e riscos elétricos: Introdução à segurança com eletricidade; Choque elétrico e efeitos no organismo; Arco elétrico, queimaduras e quedas; Campos eletromagnéticos
+M2 Análise e controle de riscos: Técnicas de análise de risco; Desenergização e bloqueio; Aterramento e equipotencialização; Barreiras, isolamento e sinalização; Proteção coletiva e medidas de controle
+M3 Normas e proteção: Normas técnicas brasileiras; NR-10 e qualificação, habilitação, capacitação e autorização; Seleção e inspeção de EPIs; EPCs e ferramentas adequadas
+M4 Procedimentos de trabalho seguro: Rotinas e procedimentos de trabalho; Documentação das instalações; Riscos adicionais: altura, umidade e áreas classificadas; Planejamento, comunicação e suspensão do serviço
+M5 Emergências e prevenção: Proteção e combate a incêndios; Acidentes elétricos e prevenção; Primeiros socorros e acionamento de emergência; Responsabilidades individuais e da equipe
+M6 Avaliação e certificação: Revisão com análise de situações de risco; Avaliação de aprendizagem; Requisitos de certificação e reciclagem; Certificado não substitui autorização do empregador nem habilitação profissional
+## ar-condicionado | Ar-Condicionado | Tecnologia | Iniciante ao intermediário | 28h | Instalação de split, manutenção preventiva, limpeza, refrigeração, carga de fluido refrigerante e diagnóstico de defeitos comuns. Carga horária estimada; manuseio de refrigerantes e trabalhos elétricos exigem capacitação e equipamentos adequados.
+M1 Fundamentos de climatização: Ciclo de refrigeração e componentes; Tipos de split e tecnologia inverter; Capacidade térmica e escolha do equipamento
+M2 Instalação de split: Planejamento e posicionamento das unidades; Fixação, tubulação e drenagem; Flangeamento e torque conforme fabricante; Teste de estanqueidade e vácuo; Alimentação elétrica e partida assistida
+M3 Manutenção preventiva e limpeza: Inspeção e plano de manutenção; Higienização de filtros, evaporadora e condensadora; Limpeza de drenos e verificação de vazamentos; Cuidados com eletrônica e produtos de limpeza
+M4 Refrigeração e carga de gás: Identificação do fluido e segurança; Recolhimento de refrigerante sem liberação ao ambiente; Localização e correção de vazamentos; Carga por massa conforme fabricante
+M5 Diagnóstico e reparo: Falta de refrigeração e congelamento; Ruídos e falhas de drenagem; Sensores, códigos de erro e falhas elétricas; Relatório técnico e teste após o reparo
 `;
 
 function parse(fonte: string): Curso[] {

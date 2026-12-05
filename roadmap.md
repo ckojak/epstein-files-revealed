@@ -1,3 +1,8 @@
+# Home news highlights and four professional courses
+- [x] Highlight the news link and Top 40 PIX access on the home without changing checkout.
+- [x] Add four distinct course outlines and WhatsApp consultation buttons without prices.
+- [x] Verify focused tests, home and course links on mobile and desktop.
+
 # Event landing
 - [x] Preserve the existing home unchanged at /noticias and existing routes.
 - [x] Create mobile-first event landing, WhatsApp configuration and informational plans.

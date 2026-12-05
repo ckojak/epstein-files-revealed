@@ -12,6 +12,7 @@ const wa = (texto: string) => `${AD_CONTACT_URL}${encodeURIComponent(texto)}`;
 // Cursos com aulas, simulados e prova já escritos no SkillLink.
 // Para marcar outro curso como pronto, adicione o slug aqui.
 const PRONTOS = new Set<string>(["afiliado-mercado-livre"]);
+const SOB_CONSULTA = new Set<string>(["energia-solar", "eletricista", "nr-10", "ar-condicionado"]);
 
 const FILTROS: (Categoria | "Todos")[] = ["Todos", ...CATEGORIAS];
 
@@ -64,11 +65,12 @@ const Cursos = () => {
             <div className="mt-8 grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
               {lista.map((curso) => {
                 const pronto = PRONTOS.has(curso.slug);
+                const consulta = SOB_CONSULTA.has(curso.slug);
                 return (
                   <article key={curso.slug} className="flex min-w-0 flex-col rounded-2xl border border-foreground/10 bg-card/70 p-6">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-xs text-primary">{curso.categoria}</span>
-                      <span className={`rounded-full border px-3 py-1 text-xs ${pronto ? "border-primary/60 text-primary" : "border-border text-muted-foreground"}`}>{pronto ? "Conteúdo pronto" : "Em preparação"}</span>
+                      <span className={`rounded-full border px-3 py-1 text-xs ${pronto || consulta ? "border-primary/60 text-primary" : "border-border text-muted-foreground"}`}>{consulta ? "Consulte a turma" : pronto ? "Conteúdo pronto" : "Em preparação"}</span>
                     </div>
                     <h3 className="mt-3 text-xl font-semibold">{curso.titulo}</h3>
                     <p className="mt-3 text-sm leading-6 text-muted-foreground">{curso.descricao}</p>
@@ -91,8 +93,8 @@ const Cursos = () => {
                       </ol>
                     </details>
                     <div className="mt-auto pt-6">
-                      <Button asChild variant={pronto ? "default" : "outline"} className="h-auto min-h-12 w-full whitespace-normal py-3">
-                        <a href={wa(pronto ? `Quero o curso "${curso.titulo}" da TV Oculta.` : `Quero ser avisado quando o curso "${curso.titulo}" estiver disponível.`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />{pronto ? "Quero este curso" : "Quero ser avisado"}</a>
+                      <Button asChild variant={pronto || consulta ? "default" : "outline"} className="h-auto min-h-12 w-full whitespace-normal py-3">
+                        <a href={wa(pronto || consulta ? `Quero o curso "${curso.titulo}" da TV Oculta.` : `Quero ser avisado quando o curso "${curso.titulo}" estiver disponível.`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" aria-hidden="true" />{consulta ? "Consultar pelo WhatsApp" : pronto ? "Quero este curso" : "Quero ser avisado"}</a>
                       </Button>
                     </div>
                   </article>
